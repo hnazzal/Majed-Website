@@ -81,7 +81,7 @@ export function Industries({ locale }: { locale: Locale }) {
             role="tablist"
             aria-orientation="vertical"
             aria-label={industries.heading}
-            className="w-[340px] shrink-0 border-t border-t-border"
+            className="flex w-[340px] shrink-0 flex-col gap-3"
           >
             {industries.items.map((item, index) => {
               const Icon = icons[index];
@@ -102,27 +102,33 @@ export function Industries({ locale }: { locale: Locale }) {
                   onMouseEnter={() => setActiveIndex(index)}
                   onFocus={() => setActiveIndex(index)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`group relative flex w-full items-center gap-4 border-b border-b-border border-s-[3px] py-5 text-start transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 ${
+                  className={`group relative flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-start transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 ${
                     isActive
-                      ? "border-s-gold bg-gold-soft/40"
-                      : "border-s-transparent hover:bg-navy-soft/40"
+                      ? "border-navy bg-navy shadow-[0_12px_28px_-12px_rgba(16,39,67,0.55)]"
+                      : "border-border bg-surface hover:border-gold/60 hover:bg-gold-soft/30"
                   }`}
                 >
                   <span
-                    className={`text-xs font-bold tabular-nums ${
-                      isActive ? "text-gold" : "text-ink-muted"
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${
+                      isActive ? "bg-white/10" : "bg-navy-soft"
                     }`}
                   >
-                    {String(index + 1).padStart(2, "0")}
+                    <Icon size={20} className={isActive ? "text-gold" : "text-navy"} />
                   </span>
-                  <Icon size={20} className={isActive ? "text-gold" : "text-ink-muted"} />
-                  <span className="flex-1 text-base font-semibold text-navy">
+                  <span
+                    className={`flex-1 text-base font-semibold leading-snug ${
+                      isActive ? "text-white" : "text-navy"
+                    }`}
+                  >
                     {item.title}
                   </span>
-                  <ChevronRight size={16} className="shrink-0 text-ink-muted rtl:hidden" />
+                  <ChevronRight
+                    size={16}
+                    className={`shrink-0 rtl:hidden ${isActive ? "text-gold" : "text-ink-muted"}`}
+                  />
                   <ChevronLeft
                     size={16}
-                    className="hidden shrink-0 text-ink-muted rtl:block"
+                    className={`hidden shrink-0 rtl:block ${isActive ? "text-gold" : "text-ink-muted"}`}
                   />
                 </button>
               );

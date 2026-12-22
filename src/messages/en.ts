@@ -3,9 +3,9 @@ import type { Dictionary } from "@/i18n/types";
 // English edition. Must mirror the exact shape of src/messages/ar.ts.
 // Hrefs are shared across locales — do not translate paths/anchors.
 const en: Dictionary = {
-  companyName: "Code Strength",
+  companyName: "Nuncera.tech",
 
-  logoSrc: "",
+  logoSrc: "/logo.png",
 
   description:
     "A technology partner specializing in building digital, AI, and data solutions for government entities and large enterprises.",

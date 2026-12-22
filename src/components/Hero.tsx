@@ -49,9 +49,9 @@ export function Hero({ locale }: { locale: Locale }) {
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/hero/hero-dashboard.png"
+            src="/hero/hero-nuncera.webp"
             alt={hero.mockup.ariaLabel}
-            className="aspect-[4/3] w-full rounded-[28px] object-cover shadow-[0_40px_80px_-24px_rgba(16,39,67,0.45)]"
+            className="aspect-[2/1] w-full rounded-[28px] object-cover shadow-[0_40px_80px_-24px_rgba(16,39,67,0.45)]"
           />
         </div>
       </div>

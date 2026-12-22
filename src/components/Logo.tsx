@@ -6,7 +6,7 @@ export function Logo({ locale }: { locale: Locale }) {
 
   if (t.logoSrc) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={t.logoSrc} alt={t.companyName} className="h-9 w-auto" />;
+    return <img src={t.logoSrc} alt={t.companyName} className="h-10 w-auto" />;
   }
 
   return (
