@@ -341,8 +341,15 @@ const en: Dictionary = {
       back: "Back",
       submit: "Submit Consultation Request",
     },
-    notice:
-      "Consultation submissions will be available soon. You can complete the form, and submission will be enabled once email delivery is configured.",
+    feedback: {
+      sending: "Sending…",
+      successHeading: "We received your request",
+      successMessage: "Thank you. Our team will review it and get back to you shortly.",
+      errorMessage: "We could not send your request. Your answers are still in the form. Please try again or email us at",
+      sendAnother: "Send another request",
+      backHome: "Back to home",
+      privacyLink: "Read our Privacy Policy",
+    },
     step1: {
       heading: "What type of consultation do you need?",
       description:
@@ -486,7 +493,7 @@ const en: Dictionary = {
       address: "Wasfi Al-Tel Str Bull. 139 Abudaqqa Center, office 204",
     },
     legalLinks: [
-      { label: "Privacy Policy", href: "#" },
+      { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms & Conditions", href: "#" },
     ],
     copyrightSuffix: "All rights reserved.",

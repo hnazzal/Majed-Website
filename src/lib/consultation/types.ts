@@ -65,7 +65,7 @@ export type ConsultationFormState = {
   consent: boolean;
 };
 
-// الحمولة التي ستُرسل لاحقاً إلى نقطة نهاية الخادم (Resend).
+// الحمولة المرسلة إلى Netlify Forms.
 export type ConsultationPayload = {
   fullName: string;
   company: string | null;
@@ -86,6 +86,4 @@ export type ConsultationPayload = {
   submittedAt: string;
 };
 
-export type SubmitResult =
-  | { ok: true }
-  | { ok: false; reason: "not-configured" | "failed" };
+export type SubmitResult = { ok: boolean };

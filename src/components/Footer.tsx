@@ -1,4 +1,5 @@
-import { MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { getDictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/types";
 import { Logo } from "@/components/Logo";
@@ -42,6 +43,16 @@ export function Footer({ locale }: { locale: Locale }) {
             <div>
               <h3 className="text-sm font-semibold text-navy">{footer.contactHeading}</h3>
               <ul className="mt-4 flex flex-col gap-3">
+                <li className="flex items-start gap-2 text-sm text-ink-muted">
+                  <Mail size={16} className="mt-1 shrink-0 text-royal" aria-hidden />
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="leading-6 transition-colors hover:text-royal"
+                    dir="ltr"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </li>
                 <li className="flex items-start gap-2 text-sm text-ink-muted">
                   <MapPin size={16} className="mt-1 shrink-0 text-royal" />
                   <span className="flex flex-col gap-0.5 leading-6">

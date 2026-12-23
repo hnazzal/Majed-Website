@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Form definitions</title>
+  </head>
+  <body>
+    <!-- Netlify Forms build-time detection. Field names must match src/lib/consultation/submit.ts -->
+    <form name="consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="consultation" />
+      <input name="bot-field" />
+      <input type="email" name="email" />
+      <input name="subject" />
+      <input name="fullName" />
+      <input name="company" />
+      <input name="phone" />
+      <input name="preferredContactMethod" />
+      <input name="services" />
+      <input name="otherServiceDescription" />
+      <input name="projectStage" />
+      <input name="expectedStart" />
+      <input name="estimatedBudget" />
+      <input name="language" />
+      <input name="consent" />
+      <input name="submittedAt" />
+      <textarea name="projectDescription"></textarea>
+      <textarea name="additionalNotes"></textarea>
+    </form>
+  </body>
+</html>
