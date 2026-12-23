@@ -24,10 +24,11 @@ import {
   type ServiceId,
 } from "@/lib/consultation/types";
 import {
-  SUBMISSIONS_ENABLED,
+  HONEYPOT_FIELD,
   buildConsultationPayload,
   submitConsultationRequest,
 } from "@/lib/consultation/submit";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 const SERVICE_ICONS: Record<ServiceId, LucideIcon> = {
   "technology-consulting": Compass,
@@ -231,7 +232,14 @@ export function ConsultationForm({
   const [step, setStep] = useState<Step>(0);
   const [form, setForm] = useState<ConsultationFormState>(INITIAL_STATE);
   const [errors, setErrors] = useState<Errors>({});
-  const [submitNotice, setSubmitNotice] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [honeypot, setHoneypot] = useState("");
+  const sendingRef = useRef(false);
+  const successRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (status === "sent") successRef.current?.focus();
+  }, [status]);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const mounted = useRef(false);
 
@@ -279,7 +287,7 @@ export function ConsultationForm({
     });
   };
 
-  // التحقق الفوري عند مغادرة حقل في الخطوة الأخيرة (زر الإرسال معطّل حالياً).
+  // التحقق الفوري عند مغادرة حقل في الخطوة الأخيرة.
   const validateOnBlur = (key: string) => {
     const message = validateStep(2, form, c)[key];
     setErrors((prev) => {
@@ -313,7 +321,6 @@ export function ConsultationForm({
     }
 
     // الخطوة الأخيرة: التحقق الكامل ثم الإرسال عبر الخدمة المعزولة.
-    // (الزر معطّل حالياً حتى تفعيل خدمة البريد، فلا يصل التنفيذ إلى هنا فعلياً.)
     const allErrors = {
       ...validateStep(0, form, c),
       ...validateStep(1, form, c),
@@ -324,10 +331,23 @@ export function ConsultationForm({
       focusFirstError(allErrors);
       return;
     }
+    // مرجع فوري لمنع الإرسال المكرر قبل إعادة الرسم.
+    if (sendingRef.current) return;
+    sendingRef.current = true;
+    setStatus("sending");
     const result = await submitConsultationRequest(
       buildConsultationPayload(form, locale),
+      honeypot,
     );
-    if (!result.ok) setSubmitNotice(true);
+    sendingRef.current = false;
+    setStatus(result.ok ? "sent" : "failed");
+  };
+
+  const reset = () => {
+    setForm(INITIAL_STATE);
+    setErrors({});
+    setStep(0);
+    setStatus("idle");
   };
 
   const Next = locale === "ar" ? ArrowLeft : ArrowRight;
@@ -339,6 +359,38 @@ export function ConsultationForm({
   const showOther = form.services.includes("other");
   const err = (key: string) => errors[key];
   const describedBy = (key: string) => (err(key) ? `consultation-${key}-error` : undefined);
+
+  if (status === "sent") {
+    return (
+      <div
+        className="mx-auto w-full max-w-[880px] rounded-2xl border border-border bg-surface p-8 text-center shadow-[0_1px_2px_rgba(16,39,67,0.04)] sm:p-12"
+        role="status"
+      >
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-tint text-royal">
+          <Check size={28} aria-hidden />
+        </span>
+        <h2
+          ref={successRef}
+          tabIndex={-1}
+          className="mt-5 text-2xl font-bold tracking-tight text-navy focus:outline-none"
+        >
+          {c.feedback.successHeading}
+        </h2>
+        <p className="mx-auto mt-3 max-w-md text-base leading-7 text-ink-muted">
+          {c.feedback.successMessage}
+        </p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/" className="btn btn-primary btn-md">
+            {c.feedback.backHome}
+          </a>
+          <button type="button" onClick={reset} className="btn btn-secondary btn-md">
+            {c.feedback.sendAnother}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-[880px]">
@@ -401,6 +453,18 @@ export function ConsultationForm({
         noValidate
         className="rounded-2xl border border-border bg-surface p-6 shadow-[0_1px_2px_rgba(16,39,67,0.04)] sm:p-10"
       >
+        {/* فخ للبرامج الآلية: مخفي عن المستخدمين وقارئات الشاشة */}
+        <div className="hidden" aria-hidden="true">
+          <input
+            type="text"
+            name={HONEYPOT_FIELD}
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         {/* الخطوة 1 */}
         {step === 0 && (
           <section>
@@ -743,6 +807,15 @@ export function ConsultationForm({
                   {c.step3.consent.label}
                 </span>
               </label>
+              {/* تبويب جديد كي لا تضيع بيانات النموذج */}
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener"
+                className="ms-8 mt-1 inline-block text-sm font-medium text-royal underline underline-offset-4"
+              >
+                {c.feedback.privacyLink}
+              </a>
               <p
                 id="consultation-consent-error"
                 className={err("consent") ? "mt-1.5 text-xs text-red-700" : "sr-only"}
@@ -751,19 +824,19 @@ export function ConsultationForm({
               </p>
             </div>
 
-            {!SUBMISSIONS_ENABLED && (
+            {status === "failed" && (
               <div
-                className="flex items-start gap-3 rounded-xl border border-royal/20 bg-tint px-4 py-3.5 text-sm leading-6 text-navy"
-                role="note"
+                className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3.5 text-sm leading-6 text-red-800"
+                role="alert"
               >
-                <Info size={18} className="mt-0.5 shrink-0 text-royal" aria-hidden />
-                <p>{c.notice}</p>
+                <Info size={18} className="mt-0.5 shrink-0" aria-hidden />
+                <p>
+                  {c.feedback.errorMessage}{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold underline" dir="ltr">
+                    {CONTACT_EMAIL}
+                  </a>
+                </p>
               </div>
-            )}
-            {submitNotice && SUBMISSIONS_ENABLED && (
-              <p className="text-sm text-red-700" role="alert">
-                {c.notice}
-              </p>
             )}
           </section>
         )}
@@ -794,10 +867,10 @@ export function ConsultationForm({
           ) : (
             <button
               type="submit"
-              disabled={!SUBMISSIONS_ENABLED}
+              disabled={status === "sending"}
               className="btn btn-primary btn-md"
             >
-              {c.nav.submit}
+              {status === "sending" ? c.feedback.sending : c.nav.submit}
             </button>
           )}
         </div>

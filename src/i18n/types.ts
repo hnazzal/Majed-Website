@@ -294,7 +294,15 @@ export type ConsultationRequestContent = {
   optionalLabel: string;
   requiredLabel: string;
   nav: { next: string; back: string; submit: string };
-  notice: string;
+  feedback: {
+    sending: string;
+    successHeading: string;
+    successMessage: string;
+    errorMessage: string;
+    sendAnother: string;
+    backHome: string;
+    privacyLink: string;
+  };
   step1: {
     heading: string;
     description: string;
