@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { getDictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/types";
 import { Logo } from "@/components/Logo";
@@ -8,8 +8,8 @@ export function Footer({ locale }: { locale: Locale }) {
   const { footer } = t;
 
   return (
-    <footer className="bg-surface">
-      <div className="h-[3px] bg-gold" aria-hidden />
+    <footer className="border-t border-border bg-surface">
+      <div className="h-[2px] bg-[image:var(--gradient-brand)]" aria-hidden />
 
       <div className="container-page py-16 lg:py-20">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
@@ -29,7 +29,7 @@ export function Footer({ locale }: { locale: Locale }) {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="text-sm text-ink-muted transition-colors hover:text-gold"
+                        className="text-sm text-ink-muted transition-colors hover:text-royal"
                       >
                         {link.label}
                       </a>
@@ -42,28 +42,8 @@ export function Footer({ locale }: { locale: Locale }) {
             <div>
               <h3 className="text-sm font-semibold text-navy">{footer.contactHeading}</h3>
               <ul className="mt-4 flex flex-col gap-3">
-                <li>
-                  <a
-                    href={`mailto:${footer.contact.email}`}
-                    className="flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-gold"
-                  >
-                    <Mail size={16} className="shrink-0 text-gold" />
-                    <span dir="ltr">{footer.contact.email}</span>
-                  </a>
-                </li>
-                {footer.contact.phones.map((phone) => (
-                  <li key={phone}>
-                    <a
-                      href={`tel:${phone.replace(/\s+/g, "")}`}
-                      className="flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-gold"
-                    >
-                      <Phone size={16} className="shrink-0 text-gold" />
-                      <span dir="ltr">{phone}</span>
-                    </a>
-                  </li>
-                ))}
                 <li className="flex items-start gap-2 text-sm text-ink-muted">
-                  <MapPin size={16} className="mt-1 shrink-0 text-gold" />
+                  <MapPin size={16} className="mt-1 shrink-0 text-royal" />
                   <span className="flex flex-col gap-0.5 leading-6">
                     <span className="font-medium text-navy">{footer.contact.city}</span>
                     <span>{footer.contact.address}</span>
@@ -83,7 +63,7 @@ export function Footer({ locale }: { locale: Locale }) {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm text-ink-muted transition-colors hover:text-gold"
+                className="text-sm text-ink-muted transition-colors hover:text-royal"
               >
                 {link.label}
               </a>

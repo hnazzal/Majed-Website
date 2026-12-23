@@ -7,6 +7,8 @@ const en: Dictionary = {
 
   logoSrc: "/logo.png",
 
+  logoLightSrc: "/logo-white.png",
+
   description:
     "A technology partner specializing in building digital, AI, and data solutions for government entities and large enterprises.",
 
@@ -15,7 +17,6 @@ const en: Dictionary = {
     { label: "About Us", href: "/#about" },
     { label: "Solutions", href: "/solutions" },
     { label: "Industries", href: "/#sectors" },
-    { label: "Allied Companies", href: "/#partners" },
     { label: "Contact Us", href: "/#contact" },
   ],
 
@@ -31,10 +32,17 @@ const en: Dictionary = {
   },
 
   hero: {
-    eyebrow: "Executive-Level Technology Consulting",
-    title: "Your technology partner for building smarter, more resilient businesses.",
+    eyebrow: "Beyond SaaS. Into Outcomes.",
+    title: "The Outcome Era",
+    titleAccent: "Begins Now.",
     description:
-      "We design and deliver integrated digital solutions across artificial intelligence, data, and cloud infrastructure — empowering government entities and large enterprises to make faster, more accurate decisions.",
+      "We turn intelligence, data, and technology into measurable business outcomes — faster, smarter, and with real impact.",
+    pillars: [
+      { title: "Strategy", subtitle: "to Outcomes" },
+      { title: "Data", subtitle: "into Intelligence" },
+      { title: "Technology", subtitle: "into Execution" },
+      { title: "Investment", subtitle: "into Real Value" },
+    ],
     primaryCta: { label: "Explore Our Solutions", href: "#solutions" },
     secondaryCta: { label: "Watch the Video", href: "#video" },
     mockup: {
@@ -58,9 +66,9 @@ const en: Dictionary = {
 
   services: {
     eyebrow: "Our Solutions",
-    title: "Integrated Solutions for a More Advanced Stage",
+    title: "Beyond Technology. Built for Outcomes.",
     description:
-      "We provide a complete ecosystem of technology and advisory solutions designed to help government entities and large enterprises achieve sustainable digital impact.",
+      "We don't just deliver technology. We transform business ambitions into measurable results.",
     link: { label: "View All Solutions", href: "#solutions" },
     items: [
       {
@@ -273,31 +281,6 @@ const en: Dictionary = {
     ],
   },
 
-  alliedCompanies: {
-    eyebrow: "Allied Companies",
-    heading: "Partners We Build Success With",
-    description:
-      "A network of allied companies we collaborate with to deliver integrated services across multiple markets.",
-    items: [
-      {
-        name: "Ma'ani Business Solutions",
-        tagline: "Business Solutions",
-        logo: "/partners/maani.png",
-        address: "Saudi Arabia - Jeddah - Chamber of Warehouses - Warehouse No. 104",
-        phones: ["+966 54 969 8538"],
-        email: "info@maanico.sa",
-      },
-      {
-        name: "Nibras Al-Tamayuz Company",
-        tagline: "Inspection & Conformity",
-        logo: "/partners/nibras.png",
-        address: "Tripoli, Libya - New Zenata Road",
-        phones: ["+218 91 384 7375", "+218 94 384 7375"],
-        email: "info@nibras-tm.ly",
-      },
-    ],
-  },
-
   whyUs: {
     eyebrowPrefix: "Why",
     heading: "Technology Expertise Translated Into Tangible Impact",
@@ -494,14 +477,11 @@ const en: Dictionary = {
         links: [
           { label: "About Us", href: "/#about" },
           { label: "Industries", href: "/#sectors" },
-          { label: "Allied Companies", href: "/#partners" },
           { label: "Resources", href: "/#resources" },
         ],
       },
     ],
-    contact: {
-      email: "M.khader@mjc-jo.com",
-      phones: ["+962775580980", "+962795580980"],
+    contact: {
       city: "Amman - Jordan",
       address: "Wasfi Al-Tel Str Bull. 139 Abudaqqa Center, office 204",
     },
@@ -515,9 +495,9 @@ const en: Dictionary = {
   solutionsPage: {
     hero: {
       eyebrow: "Our Solutions",
-      heading: "Integrated technology solutions for smarter, more resilient businesses.",
+      heading: "Beyond Technology. Built for Outcomes.",
       description:
-        "We help organizations move from digital challenges to connected, secure, and scalable technology ecosystems.",
+        "We don't just deliver technology. We transform business ambitions into measurable results.",
     },
     items: [
       {

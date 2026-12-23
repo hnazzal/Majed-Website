@@ -64,10 +64,8 @@ export function Industries({ locale }: { locale: Locale }) {
     <section id="sectors" className="bg-surface py-20 lg:py-28">
       <div className="container-page">
         <div className="max-w-2xl">
-          <span className="text-sm font-semibold tracking-wide text-gold">
-            {industries.eyebrow}
-          </span>
-          <h2 className="mt-3 text-3xl font-bold leading-[1.3] tracking-tight text-navy sm:text-4xl">
+          <span className="eyebrow">{industries.eyebrow}</span>
+          <h2 className="mt-3 text-3xl font-bold leading-[1.25] tracking-tight text-navy sm:text-4xl">
             {industries.heading}
           </h2>
           <p className="mt-5 text-base leading-7 text-ink-muted">
@@ -102,10 +100,10 @@ export function Industries({ locale }: { locale: Locale }) {
                   onMouseEnter={() => setActiveIndex(index)}
                   onFocus={() => setActiveIndex(index)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
-                  className={`group relative flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-start transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 ${
+                  className={`group relative flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-start transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure/50 ${
                     isActive
                       ? "border-navy bg-navy shadow-[0_12px_28px_-12px_rgba(16,39,67,0.55)]"
-                      : "border-border bg-surface hover:border-gold/60 hover:bg-gold-soft/30"
+                      : "border-border bg-surface hover:border-royal/40 hover:bg-tint/60"
                   }`}
                 >
                   <span
@@ -113,7 +111,7 @@ export function Industries({ locale }: { locale: Locale }) {
                       isActive ? "bg-white/10" : "bg-navy-soft"
                     }`}
                   >
-                    <Icon size={20} className={isActive ? "text-gold" : "text-navy"} />
+                    <Icon size={20} className={isActive ? "text-cyan" : "text-royal"} />
                   </span>
                   <span
                     className={`flex-1 text-base font-semibold leading-snug ${
@@ -124,11 +122,11 @@ export function Industries({ locale }: { locale: Locale }) {
                   </span>
                   <ChevronRight
                     size={16}
-                    className={`shrink-0 rtl:hidden ${isActive ? "text-gold" : "text-ink-muted"}`}
+                    className={`shrink-0 rtl:hidden ${isActive ? "text-cyan" : "text-ink-muted"}`}
                   />
                   <ChevronLeft
                     size={16}
-                    className={`hidden shrink-0 rtl:block ${isActive ? "text-gold" : "text-ink-muted"}`}
+                    className={`hidden shrink-0 rtl:block ${isActive ? "text-cyan" : "text-ink-muted"}`}
                   />
                 </button>
               );
@@ -155,7 +153,7 @@ export function Industries({ locale }: { locale: Locale }) {
                   {active.shortLabel}
                 </span>
               )}
-              <div className="mt-3 h-px w-10 bg-gold/50" aria-hidden />
+              <div className="mt-3 h-px w-10 bg-cyan/50" aria-hidden />
               <h3 className="mt-4 text-2xl font-bold leading-snug text-white sm:text-3xl">
                 {active.title}
               </h3>
@@ -163,14 +161,14 @@ export function Industries({ locale }: { locale: Locale }) {
                 {active.description}
               </p>
 
-              <span className="mt-8 block text-sm font-semibold tracking-wide text-gold">
+              <span className="eyebrow eyebrow-light mt-8 block">
                 {industries.capabilitiesLabel}
               </span>
               <div className="mt-4 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                 {active.capabilities.map((capability) => (
                   <div key={capability} className="flex items-start gap-2.5">
                     <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"
                       aria-hidden
                     />
                     <span className="text-sm leading-6 text-white/85">{capability}</span>
@@ -182,7 +180,7 @@ export function Industries({ locale }: { locale: Locale }) {
             <div className="relative mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a
                 href={industries.cta.href}
-                className="group/cta relative inline-flex w-fit items-center gap-2 rounded-sm text-sm font-semibold text-white transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+                className="group/cta relative inline-flex w-fit items-center gap-2 rounded-sm text-sm font-semibold text-white transition-colors hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/60"
               >
                 {industries.cta.label}
                 <span className="inline-flex transition-transform duration-200 motion-safe:group-hover/cta:translate-x-1 motion-safe:rtl:group-hover/cta:-translate-x-1">
@@ -194,7 +192,7 @@ export function Industries({ locale }: { locale: Locale }) {
                   type="button"
                   onClick={() => setAdvisoryOpen(true)}
                   aria-haspopup="dialog"
-                  className="inline-flex items-center rounded-md border border-gold/60 px-5 py-2.5 text-sm font-semibold text-gold transition-colors hover:bg-gold hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                  className="btn btn-outline-light btn-md"
                 >
                   {advisory.buttonLabel}
                 </button>
@@ -217,9 +215,9 @@ export function Industries({ locale }: { locale: Locale }) {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setActiveIndex(index)}
-                    className="flex w-full items-center gap-4 rounded-sm py-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+                    className="flex w-full items-center gap-4 rounded-sm py-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure/50"
                   >
-                    <Icon size={20} className={isOpen ? "text-gold" : "text-ink-muted"} />
+                    <Icon size={20} className={isOpen ? "text-royal" : "text-ink-muted"} />
                     <span className="flex-1 text-base font-semibold text-navy">
                       {item.title}
                     </span>
@@ -242,14 +240,14 @@ export function Industries({ locale }: { locale: Locale }) {
                       <p className="text-sm leading-7 text-ink-muted">
                         {item.description}
                       </p>
-                      <span className="mt-5 block text-xs font-semibold tracking-wide text-gold">
+                      <span className="eyebrow mt-5 block">
                         {industries.capabilitiesLabel}
                       </span>
                       <div className="mt-3 flex flex-col gap-2.5">
                         {item.capabilities.map((capability) => (
                           <div key={capability} className="flex items-start gap-2.5">
                             <span
-                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-royal"
                               aria-hidden
                             />
                             <span className="text-sm leading-6 text-ink-muted">
@@ -261,7 +259,7 @@ export function Industries({ locale }: { locale: Locale }) {
                       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                           href={industries.cta.href}
-                          className="group/cta inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-navy transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+                          className="link-arrow group/cta"
                         >
                           {industries.cta.label}
                           <span className="inline-flex transition-transform duration-200 motion-safe:group-hover/cta:translate-x-1 motion-safe:rtl:group-hover/cta:-translate-x-1">
@@ -273,7 +271,7 @@ export function Industries({ locale }: { locale: Locale }) {
                             type="button"
                             onClick={() => setAdvisoryOpen(true)}
                             aria-haspopup="dialog"
-                            className="inline-flex items-center rounded-md border border-gold px-4 py-2 text-sm font-semibold text-navy transition-colors hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                            className="btn btn-secondary btn-md"
                           >
                             {item.advisory.buttonLabel}
                           </button>

@@ -20,7 +20,7 @@ export function ServiceProcess({
   return (
     <section className="bg-surface-muted py-20 lg:py-28">
       <div className="container-page">
-        <h2 className="text-center text-3xl font-bold leading-[1.3] tracking-tight text-navy sm:text-4xl">
+        <h2 className="text-center text-3xl font-bold leading-[1.25] tracking-tight text-navy sm:text-4xl">
           {process.heading}
         </h2>
 
@@ -28,9 +28,9 @@ export function ServiceProcess({
           {process.stages.map((stage) => (
             <div
               key={stage.index}
-              className="flex flex-col gap-4 rounded-2xl bg-surface p-7 shadow-[0_1px_2px_rgba(16,39,67,0.04)]"
+              className="card card-interactive group flex flex-col gap-4 p-7"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold/40 text-sm font-bold text-gold">
+              <span className="icon-chip text-sm font-bold">
                 {stage.index}
               </span>
               <h3 className="text-base font-semibold text-navy">

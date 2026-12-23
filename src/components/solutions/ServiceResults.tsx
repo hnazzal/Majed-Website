@@ -18,9 +18,9 @@ export function ServiceResults({
   const { results } = content;
 
   return (
-    <section className="bg-navy">
+    <section className="band-navy">
       <div className="container-page py-20 text-center lg:py-28">
-        <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-[1.3] tracking-tight text-white sm:text-4xl">
+        <h2 className="mx-auto max-w-2xl text-3xl font-bold leading-[1.25] tracking-tight text-white sm:text-4xl">
           {results.heading}
         </h2>
 
@@ -30,7 +30,7 @@ export function ServiceResults({
               key={item.label}
               className="flex flex-col items-center gap-3 px-4 py-8 text-center"
             >
-              <span className="text-3xl font-bold text-gold sm:text-4xl">
+              <span className="text-3xl font-bold text-cyan sm:text-4xl">
                 {item.value}
               </span>
               <span className="text-sm leading-6 text-white/70">

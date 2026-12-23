@@ -10,11 +10,9 @@ export function About({ locale }: { locale: Locale }) {
       <div className="container-page">
         <div className="flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-between lg:gap-20">
           <div className="lg:max-w-xl">
-            <span className="text-sm font-semibold tracking-wide text-gold">
-              {about.eyebrow}
-            </span>
+            <span className="eyebrow">{about.eyebrow}</span>
 
-            <h2 className="mt-3 text-3xl font-bold leading-[1.3] tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold leading-[1.25] tracking-tight text-navy sm:text-4xl">
               {about.heading}
             </h2>
 
@@ -28,7 +26,7 @@ export function About({ locale }: { locale: Locale }) {
 
             <a
               href={about.cta.href}
-              className="group mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-navy transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+              className="link-arrow group mt-8"
             >
               {about.cta.label}
               <span className="inline-flex transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:rtl:group-hover:-translate-x-1">
@@ -45,7 +43,7 @@ export function About({ locale }: { locale: Locale }) {
                 return (
                   <li key={step.index} className="group relative flex gap-5">
                     <div className="flex flex-col items-center">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-gold/40 bg-surface-muted text-[11px] font-bold text-gold transition-colors duration-200 group-hover:border-gold">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-royal/25 bg-surface-muted text-[11px] font-bold text-royal transition-colors duration-200 group-hover:border-royal group-hover:bg-tint">
                         {step.index}
                       </span>
                       {!isLast && (

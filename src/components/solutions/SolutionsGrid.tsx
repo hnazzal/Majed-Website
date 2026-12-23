@@ -45,14 +45,10 @@ export function SolutionsGrid({ locale }: { locale: Locale }) {
               <a
                 key={item.href}
                 href={item.href}
-                className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-surface p-7 shadow-[0_1px_2px_rgba(16,39,67,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(16,39,67,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+                className="card card-interactive group flex flex-col gap-4 p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure/50"
               >
-                <span
-                  className="absolute inset-x-0 top-0 h-[3px] origin-right scale-x-0 bg-gold transition-transform duration-300 ease-out group-hover:scale-x-100"
-                  aria-hidden
-                />
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-navy-soft">
-                  <Icon size={22} className="text-gold" />
+                <span className="icon-chip">
+                  <Icon size={22} />
                 </span>
                 <h2 className="text-lg font-semibold leading-7 text-navy">
                   {item.title}
@@ -60,10 +56,12 @@ export function SolutionsGrid({ locale }: { locale: Locale }) {
                 <p className="flex-1 text-sm leading-6 text-ink-muted">
                   {item.description}
                 </p>
-                <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-navy transition-colors group-hover:text-gold">
+                <span className="link-arrow mt-2">
                   {cardCta}
-                  <ArrowLeft size={16} className="hidden rtl:block" />
-                  <ArrowRight size={16} className="rtl:hidden" />
+                  <span className="inline-flex transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:rtl:group-hover:-translate-x-1">
+                    <ArrowLeft size={16} className="hidden rtl:block" />
+                    <ArrowRight size={16} className="rtl:hidden" />
+                  </span>
                 </span>
               </a>
             );

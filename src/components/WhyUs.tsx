@@ -19,10 +19,10 @@ export function WhyUs({ locale }: { locale: Locale }) {
       <div className="container-page py-20 lg:py-28">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-14">
           <div className="lg:w-[320px] lg:shrink-0">
-            <span className="text-sm font-semibold tracking-wide text-gold">
+            <span className="eyebrow">
               {whyUs.eyebrowPrefix} {t.companyName}
             </span>
-            <h2 className="mt-3 text-3xl font-bold leading-[1.3] tracking-tight text-navy sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold leading-[1.25] tracking-tight text-navy sm:text-4xl">
               {whyUs.heading}
             </h2>
             <p className="mt-5 text-base leading-7 text-ink-muted">
@@ -36,10 +36,10 @@ export function WhyUs({ locale }: { locale: Locale }) {
               return (
                 <div
                   key={item.title}
-                  className="flex flex-col gap-4 rounded-2xl bg-surface p-6 transition-colors duration-200 hover:bg-gold-soft/30"
+                  className="card card-interactive group flex flex-col gap-4 p-6"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-soft">
-                    <Icon size={22} className="text-navy" />
+                  <span className="icon-chip">
+                    <Icon size={22} />
                   </span>
                   <div>
                     <h3 className="text-base font-semibold text-navy">

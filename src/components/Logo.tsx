@@ -1,12 +1,22 @@
 import { getDictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/types";
 
-export function Logo({ locale }: { locale: Locale }) {
+// tone="light": نسخة بنص أبيض للاستخدام فوق الخلفيات الداكنة (الرمز نفسه لا يتغيّر).
+export function Logo({
+  locale,
+  tone = "default",
+  className = "h-10 w-auto",
+}: {
+  locale: Locale;
+  tone?: "default" | "light";
+  className?: string;
+}) {
   const t = getDictionary(locale);
+  const src = tone === "light" && t.logoLightSrc ? t.logoLightSrc : t.logoSrc;
 
-  if (t.logoSrc) {
+  if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={t.logoSrc} alt={t.companyName} className="h-10 w-auto" />;
+    return <img src={src} alt={t.companyName} className={className} />;
   }
 
   return (

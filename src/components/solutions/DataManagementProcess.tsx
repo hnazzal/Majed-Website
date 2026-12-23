@@ -20,7 +20,7 @@ export function DataManagementProcess({
   return (
     <section className="bg-surface-muted py-20 lg:py-28">
       <div className="container-page">
-        <h2 className="text-center text-3xl font-bold leading-[1.3] tracking-tight text-navy sm:text-4xl">
+        <h2 className="text-center text-3xl font-bold leading-[1.25] tracking-tight text-navy sm:text-4xl">
           {process.heading}
         </h2>
 
@@ -32,8 +32,8 @@ export function DataManagementProcess({
                 key={stage}
                 className="flex flex-1 items-center gap-4 sm:min-w-[200px]"
               >
-                <div className="flex flex-1 items-center gap-4 rounded-2xl bg-surface p-6 shadow-[0_1px_2px_rgba(16,39,67,0.04)]">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-gold">
+                <div className="flex flex-1 items-center gap-4 card p-6">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[image:var(--gradient-brand)] text-sm font-bold text-white">
                     {index + 1}
                   </span>
                   <span className="text-base font-semibold text-navy">

@@ -72,7 +72,7 @@ export function IndustryAdvisoryModal({
         type="button"
         onClick={onClose}
         aria-label={advisory.closeLabel}
-        className="absolute end-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-navy shadow-sm transition-colors hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 sm:end-4 sm:top-4"
+        className="absolute end-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-navy shadow-sm transition-colors hover:border-royal hover:text-royal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure/60 sm:end-4 sm:top-4"
       >
         <X size={18} aria-hidden />
       </button>
@@ -81,7 +81,7 @@ export function IndustryAdvisoryModal({
         <div className="px-6 pb-10 pt-8 sm:px-10 sm:pt-10 lg:px-14">
           {/* المقدمة */}
           <header className="max-w-3xl">
-            <span className="text-sm font-semibold tracking-wide text-gold">
+            <span className="eyebrow">
               {advisory.eyebrow}
             </span>
             <h2
@@ -95,11 +95,11 @@ export function IndustryAdvisoryModal({
             </p>
           </header>
 
-          <div className="my-10 h-px w-full bg-gradient-to-r from-gold/70 via-gold/25 to-transparent rtl:bg-gradient-to-l" aria-hidden />
+          <div className="my-10 h-px w-full bg-gradient-to-r from-royal/60 via-azure/25 to-transparent rtl:bg-gradient-to-l" aria-hidden />
 
           {/* قسم الامتثال */}
           <section aria-labelledby={`${titleId}-section`}>
-            <span className="text-sm font-semibold tracking-wide text-gold">
+            <span className="eyebrow">
               {advisory.sectionEyebrow}
             </span>
             <h3
@@ -115,7 +115,7 @@ export function IndustryAdvisoryModal({
             <ol className="mt-8 grid grid-cols-1 gap-x-8 gap-y-0 sm:grid-cols-2">
               {advisory.items.map((item, index) => (
                 <li key={item.title} className="border-t border-border py-6">
-                  <span className="text-sm font-bold tabular-nums text-gold">
+                  <span className="text-sm font-bold tabular-nums text-royal">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h4 className="mt-2 text-base font-semibold leading-snug text-navy">
@@ -125,7 +125,7 @@ export function IndustryAdvisoryModal({
                     {item.bullets.map((bullet) => (
                       <li key={bullet} className="flex gap-2">
                         <span
-                          className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
+                          className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-royal"
                           aria-hidden
                         />
                         <span>{bullet}</span>
@@ -144,7 +144,7 @@ export function IndustryAdvisoryModal({
             </p>
             <a
               href={advisory.cta.href}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2"
+              className="btn btn-primary btn-md shrink-0"
             >
               {advisory.cta.label}
               <ArrowRight size={16} className="rtl:hidden" aria-hidden />

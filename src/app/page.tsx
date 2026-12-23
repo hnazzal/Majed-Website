@@ -3,7 +3,6 @@ import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { About } from "@/components/About";
 import { Industries } from "@/components/Industries";
-import { AlliedCompanies } from "@/components/AlliedCompanies";
 import { WhyUs } from "@/components/WhyUs";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
@@ -14,13 +13,12 @@ export default async function Home() {
 
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} overlay />
       <main className="flex-1">
         <Hero locale={locale} />
         <Services locale={locale} />
         <About locale={locale} />
         <Industries locale={locale} />
-        <AlliedCompanies locale={locale} />
         <WhyUs locale={locale} />
         <FinalCta locale={locale} />
       </main>

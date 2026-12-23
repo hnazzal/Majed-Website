@@ -6,15 +6,13 @@ export function SolutionsHero({ locale }: { locale: Locale }) {
   const { hero } = solutionsPage;
 
   return (
-    <section className="bg-navy">
+    <section className="band-navy">
       <div className="container-page py-20 text-center lg:py-28">
-        <span className="text-sm font-semibold tracking-wide text-gold">
-          {hero.eyebrow}
-        </span>
-        <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold leading-[1.3] tracking-tight text-white sm:text-4xl lg:text-5xl">
+        <span className="eyebrow eyebrow-light">{hero.eyebrow}</span>
+        <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold leading-[1.2] tracking-tight text-white sm:text-4xl lg:text-5xl">
           {hero.heading}
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/70">
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
           {hero.description}
         </p>
       </div>
