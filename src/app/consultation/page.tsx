@@ -28,15 +28,13 @@ export default async function ConsultationPage() {
             aria-hidden
           >
             <div className="absolute -top-24 left-[-10%] h-[360px] w-[360px] rounded-full bg-navy-soft blur-3xl" />
-            <div className="absolute top-24 right-[-8%] h-[260px] w-[260px] rounded-full bg-gold-soft blur-3xl" />
+            <div className="absolute top-24 right-[-8%] h-[260px] w-[260px] rounded-full bg-tint blur-3xl" />
           </div>
 
           <div className="container-page relative py-16 lg:py-24">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="text-sm font-semibold tracking-wide text-gold">
-                {content.intro.eyebrow}
-              </span>
-              <h1 className="mt-3 text-3xl font-bold leading-[1.3] tracking-tight text-navy sm:text-4xl lg:text-5xl">
+              <span className="eyebrow">{content.intro.eyebrow}</span>
+              <h1 className="mt-3 text-3xl font-bold leading-[1.2] tracking-tight text-navy sm:text-4xl lg:text-5xl">
                 {content.intro.heading}
               </h1>
               <p className="mt-5 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">

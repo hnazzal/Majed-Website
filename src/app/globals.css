@@ -1,23 +1,39 @@
 @import "tailwindcss";
 
+/*
+ * نظام تصميم NUNCERA — المصدر الوحيد للهوية البصرية.
+ * الألوان: كحلي عميق، أزرق ملكي، أزرق سماوي (Azure)، سماوي (Cyan)، وأبيض.
+ * لا ألوان ذهبية. الأزرار والبطاقات والأيقونات تُبنى من الأصناف أسفل الملف (@layer components).
+ */
 :root {
-  /* خلفيات */
+  /* الخلفيات */
   --color-surface: #ffffff;
-  --color-surface-muted: #f7f7f8;
-  --color-background: #fbfbfa;
+  --color-surface-muted: #f5f8fd;
+  --color-background: #ffffff;
+  --color-tint: #eaf2ff;
+  --color-tint-strong: #d6e6ff;
 
   /* الهوية */
-  --color-navy: #102743;
-  --color-navy-light: #1c3a5e;
-  --color-navy-soft: #eef2f6;
-  --color-gold: #b48a4a;
-  --color-gold-light: #d4b47f;
-  --color-gold-soft: #f6efe3;
+  --color-navy: #051544;
+  --color-navy-light: #0c2468;
+  --color-navy-soft: #eef3fb;
+  --color-royal: #1e40c8;
+  --color-royal-light: #3a62e8;
+  --color-azure: #0a8fd0;
+  --color-cyan: #5ad3ff;
 
-  /* النصوص */
-  --color-ink: #121417;
-  --color-ink-muted: #5a6472;
-  --color-border: #e4e7eb;
+  /* النصوص والحدود */
+  --color-ink: #0a1330;
+  --color-ink-muted: #475572;
+  --color-border: #dce4f1;
+
+  /* تدرج العلامة (أزرار وعناصر تمييز) */
+  --gradient-brand: linear-gradient(90deg, #0a8fd0 0%, #1e40c8 100%);
+
+  /* الظلال */
+  --shadow-card: 0 1px 2px rgba(5, 21, 68, 0.05);
+  --shadow-card-hover: 0 18px 40px -18px rgba(5, 21, 68, 0.28);
+  --shadow-button: 0 10px 24px -12px rgba(30, 64, 200, 0.65);
 
   --font-arabic: var(--font-ibm-plex-arabic);
 }
@@ -26,21 +42,199 @@
   --color-background: var(--color-background);
   --color-surface: var(--color-surface);
   --color-surface-muted: var(--color-surface-muted);
+  --color-tint: var(--color-tint);
+  --color-tint-strong: var(--color-tint-strong);
   --color-navy: var(--color-navy);
   --color-navy-light: var(--color-navy-light);
   --color-navy-soft: var(--color-navy-soft);
-  --color-gold: var(--color-gold);
-  --color-gold-light: var(--color-gold-light);
-  --color-gold-soft: var(--color-gold-soft);
+  --color-royal: var(--color-royal);
+  --color-royal-light: var(--color-royal-light);
+  --color-azure: var(--color-azure);
+  --color-cyan: var(--color-cyan);
   --color-ink: var(--color-ink);
   --color-ink-muted: var(--color-ink-muted);
   --color-border: var(--color-border);
-  --font-sans: var(--font-arabic);
+  --font-sans: var(--font-jakarta), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--color-background);
   color: var(--color-ink);
+}
+
+/* العربية: IBM Plex Sans Arabic وحده (يغطي اللاتينية أيضاً)، دون خطوط بديلة تلتقط الحروف. */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ───────── أصناف المكوّنات المشتركة ───────── */
+@layer components {
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-royal);
+  }
+  html[dir="rtl"] .eyebrow {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.875rem;
+  }
+  .eyebrow-light {
+    color: var(--color-cyan);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition:
+      filter 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease,
+      box-shadow 200ms ease,
+      transform 200ms ease;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--color-azure);
+    outline-offset: 3px;
+  }
+  .btn:disabled {
+    background-image: none;
+    background-color: var(--color-border);
+    color: var(--color-ink-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+  }
+  .btn-md {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+  .btn-lg {
+    padding: 0.95rem 2rem;
+    font-size: 1rem;
+  }
+  .btn-primary {
+    background-image: var(--gradient-brand);
+    color: #fff;
+    box-shadow: var(--shadow-button);
+  }
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+    transform: translateX(-100%);
+    transition: transform 650ms ease;
+  }
+  .btn-primary:hover::after {
+    transform: translateX(100%);
+  }
+  .btn svg {
+    transition: transform 200ms ease;
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  html[dir="rtl"] .btn:hover svg {
+    transform: translateX(-3px);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-navy);
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-royal);
+    color: var(--color-royal);
+    background: var(--color-tint);
+  }
+  .btn-outline-light {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+  }
+  .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+
+  .card {
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 250ms ease,
+      box-shadow 250ms ease,
+      border-color 250ms ease;
+  }
+  .card-interactive:hover,
+  .card-interactive:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(30, 64, 200, 0.28);
+  }
+
+  .icon-chip {
+    display: inline-flex;
+    height: 3rem;
+    width: 3rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--color-tint);
+    color: var(--color-royal);
+    transition:
+      background 250ms ease,
+      color 250ms ease;
+  }
+  .group:hover > .icon-chip,
+  .group:focus-visible > .icon-chip {
+    background-image: var(--gradient-brand);
+    color: #fff;
+  }
+
+  .band-navy {
+    background-color: var(--color-navy);
+    background-image: radial-gradient(
+      ellipse 70% 90% at 50% 0%,
+      rgba(30, 64, 200, 0.35),
+      transparent 70%
+    );
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-royal);
+    transition: color 200ms ease;
+  }
+  .link-arrow:hover {
+    color: var(--color-azure);
+  }
 }
 
 .container-page {
@@ -74,5 +268,261 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .fade-in-up {
     animation: none;
+  }
+}
+
+/* ───────── الهيرو السينمائي ───────── */
+
+/* الحاوية تحدد وحدات cqw/cqh لمطابقة مقاس الصورة (تغطية كاملة مع الحفاظ على النسبة). */
+.nh-bg {
+  container-type: size;
+}
+
+/*
+ * الصورة تغطي القسم بنسبتها الأصلية (2:1). على الشاشات القصيرة والعريضة فقط تنزل
+ * بالقدر اللازم لإبقاء قمة القوس (16.6% من ارتفاع الصورة) تحت الهيدر، دون تغيير حجمها.
+ */
+.nh-stage {
+  --nh-w: max(100cqw, 200cqh);
+  --nh-clear: 104px;
+  position: absolute;
+  bottom: calc(-1 * max(0px, var(--nh-clear) - 100cqh + var(--nh-w) * 0.417));
+  inset-inline-start: calc((100cqw - var(--nh-w)) * 0.7);
+  width: var(--nh-w);
+  aspect-ratio: 1774 / 887;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%);
+}
+
+@media (min-width: 1024px) {
+  .nh-stage {
+    --nh-clear: 120px;
+  }
+}
+
+/* في العربية نعكس المشهد ليبقى القوس في الجهة المقابلة للنص. */
+[dir="rtl"] .nh-stage {
+  transform: scaleX(-1);
+}
+
+.nh-scrim {
+  background: radial-gradient(
+    ellipse 52% 62% at 24% 58%,
+    rgba(5, 21, 68, 0.5),
+    rgba(5, 21, 68, 0.18) 55%,
+    transparent 78%
+  );
+}
+
+[dir="rtl"] .nh-scrim {
+  background: radial-gradient(
+    ellipse 52% 62% at 76% 58%,
+    rgba(5, 21, 68, 0.5),
+    rgba(5, 21, 68, 0.18) 55%,
+    transparent 78%
+  );
+}
+
+/* تكبير ثابت (جزء من التكوين المعتمد)؛ الخلفية نفسها لا تتحرك. */
+.nh-drift {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.02);
+}
+
+.nh-sun {
+  position: absolute;
+  left: 65%;
+  top: 36%;
+  width: 34%;
+  height: 40%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 205, 130, 0.55),
+    rgba(255, 170, 90, 0.18) 55%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  animation: nh-sun 18s ease-in-out infinite;
+}
+
+.nh-sun-reflection {
+  position: absolute;
+  left: 62.6%;
+  top: 62%;
+  width: 4.5%;
+  height: 30%;
+  background: linear-gradient(to bottom, rgba(255, 190, 110, 0.4), transparent);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  animation: nh-reflect 18s ease-in-out infinite;
+}
+
+.nh-beam {
+  stroke-dashoffset: 210;
+  opacity: 0;
+  animation: nh-beam 18s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* انعكاسات الأرض تحت قواعد القوس */
+.nh-ground {
+  position: absolute;
+  top: 66%;
+  width: 4%;
+  height: 24%;
+  background: radial-gradient(closest-side, rgba(70, 190, 255, 0.5), transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: nh-ground 18s ease-in-out infinite;
+}
+
+.nh-ground-warm {
+  background: radial-gradient(closest-side, rgba(255, 180, 100, 0.5), transparent);
+}
+
+/* إضاءة متتابعة لركائز القيمة */
+.nh-pillar::before {
+  content: "";
+  position: absolute;
+  inset-inline: 1.5rem;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-cyan), transparent);
+  opacity: 0;
+  animation: nh-pillar-line 18s ease-in-out infinite;
+  animation-delay: calc(2s + var(--nh-step));
+}
+
+.nh-pillar-icon {
+  animation: nh-pillar-icon 18s ease-in-out infinite;
+  animation-delay: calc(2s + var(--nh-step));
+}
+
+@keyframes nh-beam {
+  0% {
+    stroke-dashoffset: 210;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    stroke-dashoffset: -1000;
+    opacity: 0;
+  }
+}
+
+@keyframes nh-ground {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes nh-pillar-line {
+  0%,
+  18%,
+  100% {
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes nh-pillar-icon {
+  0%,
+  18%,
+  100% {
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+  7% {
+    background-color: rgba(90, 211, 255, 0.2);
+    box-shadow:
+      0 0 0 1px rgba(90, 211, 255, 0.7),
+      0 0 18px rgba(90, 211, 255, 0.35);
+  }
+}
+
+@keyframes nh-sun {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.08);
+  }
+}
+
+@keyframes nh-reflect {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleY(1.05);
+  }
+}
+
+@keyframes nh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nh-rise {
+  animation: nh-rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nh-d1 { animation-delay: 100ms; }
+.nh-d2 { animation-delay: 250ms; }
+.nh-d3 { animation-delay: 400ms; }
+.nh-d4 { animation-delay: 560ms; }
+.nh-d5 { animation-delay: 720ms; }
+.nh-d6 { animation-delay: 900ms; }
+
+/* ظهور محتوى الأقسام عند التمرير (انظر ScrollReveal) */
+[data-reveal="pending"] {
+  opacity: 0;
+}
+
+[data-reveal="in"] {
+  animation: nh-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-sun,
+  .nh-sun-reflection,
+  .nh-ground,
+  .nh-beam,
+  .nh-pillar::before,
+  .nh-pillar-icon,
+  .nh-rise {
+    animation: none;
+  }
+  .nh-sun {
+    transform: translate(-50%, 0);
+  }
+  .btn,
+  .btn::after,
+  .btn svg,
+  .card {
+    transition: none;
   }
 }

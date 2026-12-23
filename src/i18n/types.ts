@@ -76,22 +76,6 @@ export type CaseStudy = {
   href: string;
 };
 
-export type AlliedCompany = {
-  name: string;
-  tagline: string;
-  logo: string;
-  address: string;
-  phones: string[];
-  email: string;
-};
-
-export type AlliedCompaniesContent = {
-  eyebrow: string;
-  heading: string;
-  description: string;
-  items: AlliedCompany[];
-};
-
 export type Strength = {
   title: string;
   description: string;
@@ -229,8 +213,6 @@ export type FooterContent = {
   contactHeading: string;
   linkGroups: FooterLinkGroup[];
   contact: {
-    email: string;
-    phones: string[];
     city: string;
     address: string;
   };
@@ -242,6 +224,8 @@ export type FooterContent = {
 export type Dictionary = {
   companyName: string;
   logoSrc: string;
+  // نسخة الشعار ذات النص الأبيض والخلفية الشفافة، تُستخدم فوق الخلفيات الداكنة.
+  logoLightSrc: string;
   description: string;
   nav: NavLink[];
   cta: { label: string; href: string };
@@ -253,8 +237,11 @@ export type Dictionary = {
   };
   hero: {
     eyebrow: string;
+    // العنوان على سطرين: السطر الثاني يُعرض بلون التمييز.
     title: string;
+    titleAccent: string;
     description: string;
+    pillars: { title: string; subtitle: string }[];
     primaryCta: { label: string; href: string };
     secondaryCta: { label: string; href: string };
     // النصوص داخل الرسم التوضيحي لنموذج لوحة المعلومات في الـHero (DashboardMockup).
@@ -275,7 +262,6 @@ export type Dictionary = {
   };
   about: AboutContent;
   industries: IndustriesContent;
-  alliedCompanies: AlliedCompaniesContent;
   whyUs: WhyUsContent;
   finalCta: FinalCtaContent;
   footer: FooterContent;

@@ -110,7 +110,7 @@ function validateStep(
 // ---------------------------------------------------------------------------
 
 const inputClass =
-  "block w-full rounded-lg border bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:border-gold aria-[invalid=true]:border-red-600";
+  "block w-full rounded-lg border bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure/40 focus-visible:border-royal aria-[invalid=true]:border-red-600";
 
 function Field({
   id,
@@ -197,13 +197,13 @@ function ChoiceGroup<T extends string>({
                 className="peer sr-only"
               />
               <span
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-gold/50 ${
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-azure/50 ${
                   checked
-                    ? "border-gold bg-gold-soft font-medium text-navy"
-                    : "border-border bg-surface text-ink-muted hover:border-navy/30"
+                    ? "border-royal bg-tint font-medium text-navy"
+                    : "border-border bg-surface text-ink-muted hover:border-royal/40"
                 }`}
               >
-                {checked && <Check size={14} className="text-gold" aria-hidden />}
+                {checked && <Check size={14} className="text-royal" aria-hidden />}
                 {option.label}
               </span>
             </label>
@@ -356,7 +356,7 @@ export function ConsultationForm({
                 <div
                   className={`h-1 rounded-full ${
                     state === "active"
-                      ? "bg-gold"
+                      ? "bg-[image:var(--gradient-brand)]"
                       : state === "done"
                         ? "bg-navy"
                         : "bg-border"
@@ -367,7 +367,7 @@ export function ConsultationForm({
                   <span
                     className={`text-sm font-bold tabular-nums ${
                       state === "active"
-                        ? "text-gold"
+                        ? "text-royal"
                         : state === "done"
                           ? "text-navy"
                           : "text-ink-muted/60"
@@ -438,23 +438,23 @@ export function ConsultationForm({
                         className="peer sr-only"
                       />
                       <span
-                        className={`flex h-full min-h-[92px] flex-col items-start gap-3 rounded-xl border p-4 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-gold/50 ${
+                        className={`flex h-full min-h-[92px] flex-col items-start gap-3 rounded-xl border p-4 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-azure/50 ${
                           checked
-                            ? "border-gold bg-gold-soft text-navy"
-                            : "border-border bg-surface text-navy hover:border-navy/30"
+                            ? "border-royal bg-tint text-navy"
+                            : "border-border bg-surface text-navy hover:border-royal/40"
                         }`}
                       >
                         <span className="flex w-full items-start justify-between">
                           <Icon
                             size={22}
                             strokeWidth={1.6}
-                            className={checked ? "text-gold" : "text-navy/70"}
+                            className={checked ? "text-royal" : "text-navy/70"}
                             aria-hidden
                           />
                           <span
                             className={`flex h-5 w-5 items-center justify-center rounded-full border transition-colors ${
                               checked
-                                ? "border-gold bg-gold text-white"
+                                ? "border-royal bg-royal text-white"
                                 : "border-border text-transparent"
                             }`}
                             aria-hidden
@@ -737,7 +737,7 @@ export function ConsultationForm({
                   aria-required="true"
                   aria-invalid={err("consent") ? true : undefined}
                   aria-describedby={describedBy("consent")}
-                  className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[var(--color-navy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[var(--color-navy)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-azure"
                 />
                 <span className="text-sm leading-6 text-ink-muted">
                   {c.step3.consent.label}
@@ -753,10 +753,10 @@ export function ConsultationForm({
 
             {!SUBMISSIONS_ENABLED && (
               <div
-                className="flex items-start gap-3 rounded-xl border border-gold/30 bg-gold-soft px-4 py-3.5 text-sm leading-6 text-navy"
+                className="flex items-start gap-3 rounded-xl border border-royal/20 bg-tint px-4 py-3.5 text-sm leading-6 text-navy"
                 role="note"
               >
-                <Info size={18} className="mt-0.5 shrink-0 text-gold" aria-hidden />
+                <Info size={18} className="mt-0.5 shrink-0 text-royal" aria-hidden />
                 <p>{c.notice}</p>
               </div>
             )}
@@ -774,7 +774,7 @@ export function ConsultationForm({
             <button
               type="button"
               onClick={goBack}
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-6 py-3 text-base font-semibold text-navy transition-colors hover:border-navy/30 hover:bg-navy-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+              className="btn btn-secondary btn-md"
             >
               <Prev size={18} aria-hidden />
               {c.nav.back}
@@ -786,7 +786,7 @@ export function ConsultationForm({
           {step < 2 ? (
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-navy px-7 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-navy-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2"
+              className="btn btn-primary btn-md"
             >
               {c.nav.next}
               <Next size={18} aria-hidden />
@@ -795,7 +795,7 @@ export function ConsultationForm({
             <button
               type="submit"
               disabled={!SUBMISSIONS_ENABLED}
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-navy px-7 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-navy-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-border disabled:text-ink-muted disabled:shadow-none"
+              className="btn btn-primary btn-md"
             >
               {c.nav.submit}
             </button>

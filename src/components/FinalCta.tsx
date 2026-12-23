@@ -25,7 +25,7 @@ function BackgroundPattern() {
         <line x1="92%" y1="24%" x2="82%" y2="44%" />
         <line x1="82%" y1="44%" x2="90%" y2="68%" />
       </g>
-      <g fill="var(--color-gold)">
+      <g fill="var(--color-cyan)">
         <circle cx="6%" cy="20%" r="3" opacity="0.6" />
         <circle cx="16%" cy="38%" r="2.5" opacity="0.45" />
         <circle cx="10%" cy="62%" r="2.5" opacity="0.45" />
@@ -41,11 +41,11 @@ export function FinalCta({ locale }: { locale: Locale }) {
   const { finalCta: cta } = getDictionary(locale);
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-navy">
+    <section id="contact" className="band-navy relative overflow-hidden">
       <BackgroundPattern />
       <div className="container-page relative py-20 lg:py-28">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold leading-[1.3] tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="text-3xl font-bold leading-[1.25] tracking-tight text-white sm:text-4xl lg:text-5xl">
             {cta.heading}
           </h2>
           <p className="mt-5 text-lg leading-8 text-white/75">
@@ -55,13 +55,13 @@ export function FinalCta({ locale }: { locale: Locale }) {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href={cta.primaryCta.href}
-              className="inline-flex items-center justify-center rounded-md bg-gold px-8 py-4 text-base font-semibold text-white shadow-sm transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="btn btn-primary btn-lg"
             >
               {cta.primaryCta.label}
             </a>
             <a
               href={cta.secondaryCta.href}
-              className="inline-flex items-center justify-center rounded-md border border-white/40 px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-white hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+              className="btn btn-outline-light btn-lg"
             >
               {cta.secondaryCta.label}
             </a>

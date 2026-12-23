@@ -2,7 +2,7 @@
 //
 // للتفعيل لاحقاً:
 //  1. إنشاء مسار خادم (مثل src/app/api/consultation/route.ts) يستخدم Resend
-//     ويرسل إلى CONSULTATION_RECIPIENT بموضوع buildConsultationEmailSubject.
+//     ويرسل إلى عنوان المستلم (يُضبط على الخادم) بموضوع buildConsultationEmailSubject.
 //  2. وضع SUBMISSIONS_ENABLED = true وإرسال الحمولة بـ fetch إلى ذلك المسار.
 // لا تسجّل البيانات الشخصية في الـ console ولا تخزّنها في المتصفح.
 
