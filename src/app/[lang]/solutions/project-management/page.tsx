@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ClipboardList } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { RelatedProducts } from "@/components/products/RelatedProducts";
 import { ServiceHero } from "@/components/solutions/ServiceHero";
 import { ServiceCapabilities } from "@/components/solutions/ServiceCapabilities";
 import { ServiceProcess } from "@/components/solutions/ServiceProcess";
@@ -30,6 +31,7 @@ export default async function ProjectManagementPage() {
         <ServiceCapabilities locale={locale} content={content} />
         <ServiceProcess locale={locale} content={content} />
         <ServiceTrust locale={locale} content={content} />
+        <RelatedProducts locale={locale} service="/solutions/project-management" />
         <ServiceCta locale={locale} content={content} />
       </main>
       <Footer locale={locale} />

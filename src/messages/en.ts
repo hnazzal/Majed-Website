@@ -13,10 +13,9 @@ const en: Dictionary = {
     "NUNCERA is a full-service technology partner for large enterprises, banks and financial institutions, government and public-sector organizations, SMEs, startups, entrepreneurs and individuals.",
 
   nav: [
-    { label: "Home", href: "/#home" },
-    { label: "About Us", href: "/about" },
     { label: "Solutions", href: "/solutions" },
     { label: "Industries", href: "/#sectors" },
+    { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/#contact" },
   ],
 

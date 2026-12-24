@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { LayoutDashboard } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { RelatedProducts } from "@/components/products/RelatedProducts";
 import { ServiceHero } from "@/components/solutions/ServiceHero";
 import { ServiceCapabilities } from "@/components/solutions/ServiceCapabilities";
 import { DashboardPreview } from "@/components/solutions/DashboardPreview";
@@ -30,6 +31,7 @@ export default async function DashboardsPage() {
         <ServiceCapabilities locale={locale} content={content} />
         <DashboardPreview locale={locale} content={content} />
         <ServiceTrust locale={locale} content={content} />
+        <RelatedProducts locale={locale} service="/solutions/dashboards" />
         <ServiceCta locale={locale} content={content} />
       </main>
       <Footer locale={locale} />

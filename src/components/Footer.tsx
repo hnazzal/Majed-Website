@@ -3,10 +3,19 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import { getDictionary } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/types";
 import { Logo } from "@/components/Logo";
+import { localizeHref } from "@/i18n/paths";
+import { productUi } from "@/products/ui";
+import { productLinks } from "@/products/visibility";
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const { footer } = t;
+  const products = productLinks(locale);
+  const productGroup = {
+    title: productUi[locale].products,
+    links: products.map((p) => ({ label: p.name, href: localizeHref(`/products/${p.id}`, locale) })),
+  };
+  const linkGroups = products.length ? [productGroup, ...footer.linkGroups] : footer.linkGroups;
 
   return (
     <footer className="border-t border-border bg-surface">
@@ -21,8 +30,8 @@ export function Footer({ locale }: { locale: Locale }) {
             </p>
           </div>
 
-          <div className="grid flex-1 grid-cols-1 gap-10 sm:grid-cols-3">
-            {footer.linkGroups.map((group) => (
+          <div className={`grid flex-1 grid-cols-1 gap-10 sm:grid-cols-2 ${products.length ? "xl:grid-cols-4" : "lg:grid-cols-3"}`}>
+            {linkGroups.map((group) => (
               <div key={group.title}>
                 <h3 className="text-sm font-semibold text-navy">{group.title}</h3>
                 <ul className="mt-4 flex flex-col gap-3">

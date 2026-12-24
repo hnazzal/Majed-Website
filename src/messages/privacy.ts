@@ -23,8 +23,8 @@ export const privacy: Record<Locale, PrivacyContent> = {
       {
         title: "البيانات التي نجمعها",
         paragraphs: [
-          "عند إرسال طلب استشارة: الاسم، البريد الإلكتروني، وإن أضفتها: اسم الجهة ورقم الهاتف وطريقة التواصل المفضلة.",
-          "تفاصيل المشروع التي تكتبها: الخدمات المطلوبة، الوصف، المرحلة، موعد البدء، الميزانية التقديرية، والملاحظات. كما نسجّل لغة النموذج ووقت الإرسال وموافقتك.",
+          "عند إرسال طلب استشارة أو طلب عرض توضيحي: الاسم، البريد الإلكتروني، وإن أضفتها: اسم الجهة ورقم الهاتف وطريقة التواصل المفضلة.",
+          "تفاصيل طلبك: في طلب الاستشارة الخدمات المطلوبة والوصف والمرحلة وموعد البدء والميزانية التقديرية والملاحظات، وفي طلب العرض التوضيحي المنتج المختار وأي متطلبات إضافية. كما نسجّل لغة النموذج ووقت الإرسال وموافقتك.",
         ],
       },
       {
@@ -72,8 +72,8 @@ export const privacy: Record<Locale, PrivacyContent> = {
       {
         title: "Information we collect",
         paragraphs: [
-          "When you request a consultation: your name and email address and, if you add them, your organization, phone number and preferred contact method.",
-          "The project details you write: services, description, stage, start timing, estimated budget and notes. We also record the form language, submission time and your consent.",
+          "When you request a consultation or a product demo: your name and email address and, if you add them, your organization, phone number and preferred contact method.",
+          "The details of your request: for a consultation, services, description, stage, start timing, estimated budget and notes; for a demo, the selected product and any additional requirements. We also record the form language, submission time and your consent.",
         ],
       },
       {
