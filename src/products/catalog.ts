@@ -5,12 +5,12 @@
 import { CONTENT } from "@/products/content";
 import type { Product } from "@/products/types";
 
-// early-access حالة مقترحة بانتظار اعتماد مالك العمل.
-const draft = { published: false, readiness: "early-access" as const, scopeConfirmed: false };
+// اعتمد مالك العمل نشر المنتجات الخمسة بحالة early-access في 25 كانون الأول 2026.
+const approved = { published: true, readiness: "early-access" as const, scopeConfirmed: true };
 
 export const PRODUCTS: Product[] = [
   {
-    ...draft,
+    ...approved,
     id: "projects",
     content: CONTENT.projects,
     name: "NUNCERA Projects",
@@ -23,7 +23,7 @@ export const PRODUCTS: Product[] = [
     relatedServices: ["/solutions/project-management", "/solutions/implementation"],
   },
   {
-    ...draft,
+    ...approved,
     id: "support",
     content: CONTENT.support,
     name: "NUNCERA Support",
@@ -36,7 +36,7 @@ export const PRODUCTS: Product[] = [
     relatedServices: ["/solutions/implementation", "/solutions/process-automation"],
   },
   {
-    ...draft,
+    ...approved,
     id: "portfolio",
     content: CONTENT.portfolio,
     name: "NUNCERA Portfolio",
@@ -49,7 +49,7 @@ export const PRODUCTS: Product[] = [
     relatedServices: ["/solutions/banking-fintech", "/solutions/dashboards"],
   },
   {
-    ...draft,
+    ...approved,
     id: "oms",
     content: CONTENT.oms,
     name: "NUNCERA OMS",
@@ -59,7 +59,7 @@ export const PRODUCTS: Product[] = [
     relatedServices: ["/solutions/banking-fintech", "/solutions/implementation"],
   },
   {
-    ...draft,
+    ...approved,
     id: "brokerage",
     content: CONTENT.brokerage,
     name: "NUNCERA Brokerage",
