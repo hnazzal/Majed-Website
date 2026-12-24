@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { brand } from "@/messages/brand";
 import { LANDING_SLUGS, landing, type LandingSlug } from "@/messages/landing";
 import { seo, type SeoPath } from "@/messages/seo";
+import { RelatedProducts } from "@/components/products/RelatedProducts";
 
 export const dynamicParams = false;
 
@@ -82,6 +83,7 @@ export default async function LandingPage({ params }: PageProps<"/[lang]/solutio
           ))}
         </ul>
       </Section>
+      <RelatedProducts locale={locale} service={`/solutions/${slug}`} />
       <CtaBand locale={locale} heading={labels.ctaHeading} text={labels.ctaText} label={labels.cta} href={consultation} />
     </PageShell>
   );

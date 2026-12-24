@@ -3,6 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
+import { HomeProducts } from "@/components/products/HomeProducts";
 import { About } from "@/components/About";
 import { Industries } from "@/components/Industries";
 import { WhyUs } from "@/components/WhyUs";
@@ -24,6 +25,7 @@ export default async function Home() {
       <main className="flex-1">
         <Hero locale={locale} />
         <Services locale={locale} />
+        <HomeProducts locale={locale} />
         <About locale={locale} />
         <Industries locale={locale} />
         <WhyUs locale={locale} />

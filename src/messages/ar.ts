@@ -17,10 +17,9 @@ const ar: Dictionary = {
   // صراحةً مع الرابط الداخلي (مثل "/#about") بدل "#about" وحدها، لتعمل بشكل صحيح
   // من أي صفحة فرعية مثل /solutions. "حلولنا" وحدها تشير لصفحة مستقلة فعلية.
   nav: [
-    { label: "الرئيسية", href: "/#home" },
-    { label: "من نحن", href: "/about" },
     { label: "حلولنا", href: "/solutions" },
     { label: "القطاعات", href: "/#sectors" },
+    { label: "من نحن", href: "/about" },
     { label: "تواصل معنا", href: "/#contact" },
   ],
 

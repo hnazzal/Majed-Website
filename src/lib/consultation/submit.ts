@@ -51,6 +51,17 @@ export function buildConsultationPayload(
   };
 }
 
+export type DemoRequest = {
+  product: string;
+  productName: string;
+  fullName: string;
+  company: string;
+  email: string;
+  phone: string;
+  requirements: string;
+  locale: Locale;
+};
+
 export async function submitConsultationRequest(
   payload: ConsultationPayload,
   honeypot: string,
@@ -77,6 +88,31 @@ export async function submitConsultationRequest(
     submittedAt: payload.submittedAt,
   });
 
+  return postForm(body);
+}
+
+// طلب عرض توضيحي: نفس نموذج Netlify، مميَّز بحقلي requestType وproduct.
+export function submitDemoRequest(demo: DemoRequest, honeypot: string): Promise<SubmitResult> {
+  return postForm(
+    new URLSearchParams({
+      "form-name": FORM_NAME,
+      [HONEYPOT_FIELD]: honeypot,
+      subject: `Demo Request — ${demo.productName} — ${demo.company.trim()}`,
+      requestType: "demo",
+      product: demo.product,
+      email: demo.email.trim(),
+      fullName: demo.fullName.trim(),
+      company: demo.company.trim(),
+      phone: demo.phone,
+      projectDescription: demo.requirements.trim(),
+      language: demo.locale,
+      consent: "yes",
+      submittedAt: new Date().toISOString(),
+    }),
+  );
+}
+
+async function postForm(body: URLSearchParams): Promise<SubmitResult> {
   try {
     const response = await fetch(FORM_ENDPOINT, {
       method: "POST",

@@ -53,7 +53,7 @@ const SERVICE_ICONS: Record<ServiceId, LucideIcon> = {
 
 const GOAL_MIN = 20;
 const GOAL_MAX = 2000;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const INITIAL_STATE: ConsultationFormState = {
   services: [],
@@ -79,7 +79,7 @@ type Step = 0 | 1 | 2;
 // أو المغادرة. لا كوكي ولا localStorage ولا sessionStorage.
 let draft: { form: ConsultationFormState; step: Step } | null = null;
 
-function isValidPhone(value: string): boolean {
+export function isValidPhone(value: string): boolean {
   const trimmed = value.trim();
   if (trimmed === "") return true; // اختياري
   if (!/^[\d\s\-()]+$/.test(trimmed)) return false;
@@ -122,10 +122,10 @@ function validateStep(
 // عناصر مساعدة
 // ---------------------------------------------------------------------------
 
-const inputClass =
+export const inputClass =
   "block w-full rounded-lg border bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-muted/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azure/40 focus-visible:border-royal aria-[invalid=true]:border-red-600";
 
-function Field({
+export function Field({
   id,
   label,
   optional,
