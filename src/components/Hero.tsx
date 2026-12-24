@@ -5,6 +5,8 @@ import type { Locale } from "@/i18n/types";
 import { HeroLights } from "@/components/hero/HeroLights";
 
 const pillarIcons = [Target, Layers, Zap, ChartColumn];
+// يطابق استعلام .nh-img في globals.css
+const MOBILE_HERO = "(max-width: 480px) and (min-height: 600px)";
 
 // الخلفية صورة سينمائية جاهزة؛ الطبقات فوقها (CSS/SVG) خفيفة فقط: وهج الشروق،
 // مسارات الضوء، انعكاس على حافة القوس، وانجراف بطيء. الإحداثيات بنظام الصورة (1774×887).
@@ -20,16 +22,20 @@ export function Hero({ locale }: { locale: Locale }) {
       <div className="nh-bg absolute inset-0 -z-20" aria-hidden>
         <div className="nh-stage">
           <div className="nh-drift">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/hero/nuncera-hero-bg.webp"
-              alt=""
-              width={1774}
-              height={887}
-              fetchPriority="high"
-              className="absolute inset-0 h-full w-full select-none"
-              draggable={false}
-            />
+            {/* على الموبايل يظهر أقل من نصف عرض المشهد، فيُحمَّل الجزء الظاهر فقط بنفس الدقة (.nh-img) */}
+            <picture>
+              <source media={MOBILE_HERO} type="image/avif" srcSet="/hero/nuncera-hero-mobile.avif" />
+              <source media={MOBILE_HERO} type="image/webp" srcSet="/hero/nuncera-hero-mobile.webp" />
+              <img
+                src="/hero/nuncera-hero-bg.webp"
+                alt=""
+                width={1774}
+                height={887}
+                fetchPriority="high"
+                className="nh-img absolute inset-0 h-full w-full select-none"
+                draggable={false}
+              />
+            </picture>
 
             {/* إضاءة الشروق وانعكاسها على الأرض */}
             <div className="nh-sun" />

@@ -24,10 +24,7 @@ export function About({ locale }: { locale: Locale }) {
               ))}
             </div>
 
-            <a
-              href={about.cta.href}
-              className="link-arrow group mt-8"
-            >
+            <a href={about.cta.href} className="link-arrow group mt-8">
               {about.cta.label}
               <span className="inline-flex transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:rtl:group-hover:-translate-x-1">
                 <ArrowRight size={16} className="rtl:hidden" />

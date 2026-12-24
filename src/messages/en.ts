@@ -5,16 +5,16 @@ import type { Dictionary } from "@/i18n/types";
 const en: Dictionary = {
   companyName: "Nuncera.tech",
 
-  logoSrc: "/logo.png",
+  logoSrc: "/logo.webp",
 
-  logoLightSrc: "/logo-white.png",
+  logoLightSrc: "/logo-white.webp",
 
   description:
-    "A technology partner specializing in building digital, AI, and data solutions for government entities and large enterprises.",
+    "NUNCERA is a full-service technology partner for large enterprises, banks and financial institutions, government and public-sector organizations, SMEs, startups, entrepreneurs and individuals.",
 
   nav: [
     { label: "Home", href: "/#home" },
-    { label: "About Us", href: "/#about" },
+    { label: "About Us", href: "/about" },
     { label: "Solutions", href: "/solutions" },
     { label: "Industries", href: "/#sectors" },
     { label: "Contact Us", href: "/#contact" },
@@ -44,55 +44,38 @@ const en: Dictionary = {
       { title: "Investment", subtitle: "into Real Value" },
     ],
     primaryCta: { label: "Explore Our Solutions", href: "#solutions" },
-    secondaryCta: { label: "Watch the Video", href: "#video" },
-    mockup: {
-      ariaLabel: "Executive dashboard displayed on a laptop",
-      kpis: [
-        { label: "Revenue", value: "+32%" },
-        { label: "Operational Efficiency", value: "94%" },
-        { label: "Customer Satisfaction", value: "4.9/5" },
-      ],
-      lineChartTitle: "Quarterly Performance Indicators",
-      barChartTitle: "Project Distribution",
-    },
   },
 
-  stats: [
-    { value: "150+", label: "Government Entities & Large Enterprises" },
-    { value: "300+", label: "Experts & Consultants" },
-    { value: "98%", label: "Client Satisfaction Rate" },
-    { value: "40+", label: "Digital Transformation Projects" },
-  ],
 
   services: {
     eyebrow: "Our Solutions",
     title: "Beyond Technology. Built for Outcomes.",
     description:
       "We don't just deliver technology. We transform business ambitions into measurable results.",
-    link: { label: "View All Solutions", href: "#solutions" },
+    link: { label: "View All Solutions", href: "/solutions" },
     items: [
       {
         title: "Strategy & Transformation",
         description: "We build actionable digital strategies aligned with the future.",
-        href: "#solutions",
+        href: "/solutions/consultation",
       },
       {
         title: "Cloud Solutions",
         description:
           "Flexible, secure infrastructure that supports your business growth and continuity.",
-        href: "#solutions",
+        href: "/solutions/infrastructure",
       },
       {
         title: "Data & Artificial Intelligence",
         description:
           "We turn data into insights and smarter, more accurate decisions.",
-        href: "#solutions",
+        href: "/solutions/ai",
       },
       {
         title: "Cybersecurity",
         description:
           "Comprehensive protection for data, digital assets, and critical systems.",
-        href: "#solutions",
+        href: "/solutions/cybersecurity",
       },
     ],
   },
@@ -102,9 +85,9 @@ const en: Dictionary = {
     heading: "Your Technology Partner for Scalable Business Solutions",
     paragraphs: [
       "We help organizations build and modernize their technology environments through integrated capabilities across consulting, software engineering, data, artificial intelligence, infrastructure, and cybersecurity.",
-      "We work as a long-term technology partner — from understanding business requirements and designing the right solution to implementation, integration, quality assurance, and continuous improvement.",
+      "We aim to work as a long-term technology partner — from understanding business requirements and designing the right solution to implementation, integration, quality assurance, and continuous improvement.",
     ],
-    cta: { label: "Learn More About Us", href: "#about" },
+    cta: { label: "More about NUNCERA", href: "/about" },
     process: [
       {
         index: "01",
@@ -135,11 +118,11 @@ const en: Dictionary = {
 
   industries: {
     eyebrow: "Industries",
-    heading: "Technology Expertise Built Around Your Industry",
+    heading: "Technology Solutions Designed Around Your Industry",
     description:
-      "We deliver technology solutions shaped around the operational, regulatory, and strategic requirements of each industry — helping organizations build more efficient, secure, and scalable digital environments.",
+      "We deliver technology solutions shaped around the operational, regulatory, and strategic requirements of each industry — helping organizations build more efficient, secure, and scalable digital environments. These describe what we can help with, not a list of past clients.",
     capabilitiesLabel: "Key Capabilities",
-    cta: { label: "Explore Industry Solutions", href: "#solutions" },
+    cta: { label: "Explore Industry Solutions", href: "/solutions" },
     items: [
       {
         title: "Government & Public Sector",
@@ -170,20 +153,20 @@ const en: Dictionary = {
           eyebrow: "Banking Advisory",
           heading: "Technology and Operational Advisory for Financial Institutions",
           description:
-            "We support banks and financial institutions in modernizing their platforms, strengthening security and compliance, and leveraging data and artificial intelligence to enhance customer experience and operational efficiency.",
+            "We support banks and financial institutions in modernizing their platforms, strengthening security and compliance processes, and leveraging data and artificial intelligence to enhance customer experience and operational efficiency.",
           sectionEyebrow: "Advisory Capabilities",
           sectionHeading:
             "Our Banking Advisory Services",
           sectionDescription:
-            "We provide specialized advisory services to banks and financial institutions across compliance, risk management, AML/CFT, digital transformation, and governance, in alignment with applicable regulatory requirements.",
+            "Technology advisory and implementation support for banks and financial institutions across regulatory technology, risk, AML/CFT systems, digital transformation, and governance. This is not legal advice or regulatory certification, and it does not guarantee compliance.",
           items: [
             {
-              title: "Banking Compliance & Regulatory Advisory",
+              title: "Regulatory Technology Consulting",
               bullets: [
-                "Review of compliance policies and procedures.",
-                "Gap assessment against regulatory requirements.",
-                "Support in preparing internal policies and procedures.",
-                "Development of monitoring mechanisms and regulatory reporting.",
+                "Mapping compliance procedures to systems and workflows.",
+                "Identifying system and process gaps against the requirements your compliance team defines.",
+                "Support in documenting system procedures and controls.",
+                "Design and integration of monitoring and regulatory reporting solutions.",
               ],
             },
             {
@@ -196,12 +179,12 @@ const en: Dictionary = {
               ],
             },
             {
-              title: "AML/CFT Advisory",
+              title: "AML/CFT Technology Advisory",
               bullets: [
-                "Design and development of the Risk-Based Approach (RBA) methodology.",
-                "Review of customer risk factors, such as nationality, place of residence, and occupation.",
-                "Improvement of customer risk-rating methodologies.",
-                "Review of monitoring rules, alerts, and due diligence procedures.",
+                "System support for applying your approved Risk-Based Approach (RBA).",
+                "Configuring customer risk factors and data inputs in your systems.",
+                "Implementation support for customer risk-rating solutions.",
+                "Review of how monitoring rules, alerts, and due diligence workflows run in your systems.",
               ],
             },
             {
@@ -226,7 +209,7 @@ const en: Dictionary = {
           cta: {
             heading: "Looking for Specialized Banking Advisory Support?",
             label: "Request a Consultation",
-            href: "/consultation",
+            href: "/consultation?service=banking-advisory",
           },
         },
       },
@@ -283,14 +266,14 @@ const en: Dictionary = {
 
   whyUs: {
     eyebrowPrefix: "Why",
-    heading: "Technology Expertise Translated Into Tangible Impact",
+    heading: "Technical Capabilities Aimed at Tangible Impact",
     description:
       "We combine strategy, technical engineering, and delivery management to build solutions that are scalable, secure, and measurable.",
     strengths: [
       {
-        title: "Deep Sector Expertise",
+        title: "Sector-Aware Approach",
         description:
-          "We understand the challenges facing government, financial, healthcare, and commercial sectors.",
+          "We shape solutions around the requirements of government, financial, healthcare, and commercial organizations.",
       },
       {
         title: "Integrated Delivery",
@@ -307,12 +290,6 @@ const en: Dictionary = {
           "We tie every initiative to clear performance indicators and real operational impact.",
       },
     ],
-    trustStats: [
-      { value: "15+", label: "Years of Experience" },
-      { value: "300+", label: "Experts & Consultants" },
-      { value: "98%", label: "Client Satisfaction" },
-      { value: "40+", label: "Digital Transformation Projects" },
-    ],
   },
 
   finalCta: {
@@ -320,7 +297,17 @@ const en: Dictionary = {
     description:
       "Talk to our team to explore the right technology solutions for your organization.",
     primaryCta: { label: "Book a Consultation", href: "/consultation" },
-    secondaryCta: { label: "Contact Us", href: "#contact" },
+    secondaryCta: { label: "Contact Us", href: "mailto:info@nuncera.tech" },
+  },
+
+  budgetNote: {
+    heading: "Your Ambition Comes First.",
+    paragraphs: [
+      "Don't let budget uncertainty stop you from exploring what's possible.",
+      "At NUNCERA, we work with you to understand your vision, explore practical alternatives, and develop scalable technology solutions, delivered in phases with measurable business value, aligned with your business objectives and financial capabilities.",
+      "Start with a conversation. We'll explore the possibilities together.",
+    ],
+    cta: { label: "Request a Consultation", href: "/consultation" },
   },
 
   consultationRequest: {
@@ -364,6 +351,9 @@ const en: Dictionary = {
         { id: "implementation-integration", label: "Implementation & Integration" },
         { id: "project-management-qa", label: "Project Management & Quality Assurance" },
         { id: "banking-advisory", label: "Banking Advisory" },
+        { id: "business-process-automation", label: "Business Process Automation" },
+        { id: "startup-mvp", label: "Startup & MVP Development" },
+        { id: "digital-transformation", label: "Digital Transformation" },
         { id: "other", label: "Other" },
       ],
       otherLabel: "Please describe your consultation needs",
@@ -405,6 +395,7 @@ const en: Dictionary = {
         ],
       },
       budget: {
+        hint: "Not sure about the budget? Choose “Prefer to Discuss” and let’s talk.",
         label: "Estimated Budget",
         options: [
           { id: "under-5k", label: "Under $5,000" },
@@ -477,24 +468,28 @@ const en: Dictionary = {
           { label: "Artificial Intelligence", href: "/solutions/ai" },
           { label: "Data Management", href: "/solutions/data-management" },
           { label: "Cybersecurity", href: "/solutions/cybersecurity" },
+          { label: "Banking & Fintech Advisory", href: "/solutions/banking-fintech" },
+          { label: "Web & Mobile Applications", href: "/solutions/web-mobile-apps" },
+          { label: "Process Automation", href: "/solutions/process-automation" },
+          { label: "Startup & MVP", href: "/solutions/startup-mvp" },
+          { label: "Digital Transformation", href: "/solutions/digital-transformation" },
         ],
       },
       {
         title: "Company",
         links: [
-          { label: "About Us", href: "/#about" },
+          { label: "About Us", href: "/about" },
+          { label: "How We Work", href: "/how-we-work" },
+          { label: "FAQ", href: "/faq" },
           { label: "Industries", href: "/#sectors" },
-          { label: "Resources", href: "/#resources" },
         ],
       },
     ],
-    contact: {
-      city: "Amman - Jordan",
-      address: "Wasfi Al-Tel Str Bull. 139 Abudaqqa Center, office 204",
+    contact: {
+      city: "Amman, Jordan",
     },
     legalLinks: [
       { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms & Conditions", href: "#" },
     ],
     copyrightSuffix: "All rights reserved.",
   },
@@ -540,7 +535,7 @@ const en: Dictionary = {
       {
         title: "Implementation",
         description:
-          "Professional execution of technology projects that ensures quality and on-time delivery.",
+          "Professional execution of technology projects with a focus on quality and schedule.",
         href: "/solutions/implementation",
       },
       {
@@ -552,7 +547,7 @@ const en: Dictionary = {
       {
         title: "Quality Assurance",
         description:
-          "Rigorous testing and quality practices that ensure system stability and reliability.",
+          "Rigorous testing and quality practices that support system stability and reliability.",
         href: "/solutions/quality-assurance",
       },
       {
@@ -567,11 +562,36 @@ const en: Dictionary = {
           "Comprehensive protection for systems and data against evolving cyber threats.",
         href: "/solutions/cybersecurity",
       },
+      {
+        title: "Banking & Fintech Advisory",
+        description: "Process, system and control advisory for financial institutions.",
+        href: "/solutions/banking-fintech",
+      },
+      {
+        title: "Web & Mobile Applications",
+        description: "Usable applications in Arabic and English.",
+        href: "/solutions/web-mobile-apps",
+      },
+      {
+        title: "Process Automation",
+        description: "Tracked workflows for requests and approvals.",
+        href: "/solutions/process-automation",
+      },
+      {
+        title: "Startup & MVP",
+        description: "A focused first version to test your idea.",
+        href: "/solutions/startup-mvp",
+      },
+      {
+        title: "Digital Transformation",
+        description: "Clear priorities and a phased roadmap.",
+        href: "/solutions/digital-transformation",
+      },
     ],
     cardCta: "Discover the Solution",
     cta: {
       heading: "Need a solution designed around your organization's needs?",
-      button: { label: "Talk to an Expert", href: "/#contact" },
+      button: { label: "Talk to an Expert", href: "/consultation" },
     },
   },
 
@@ -620,17 +640,9 @@ const en: Dictionary = {
         { index: "04", title: "Measurement & Continuous Improvement" },
       ],
     },
-    results: {
-      heading: "Results We Create With Our Clients",
-      items: [
-        { value: "-40%", label: "Reduced Process Time" },
-        { value: "+35%", label: "Improved Decision Accuracy" },
-        { value: "+50%", label: "Enhanced Beneficiary Experience" },
-      ],
-    },
     cta: {
       heading: "Ready to activate AI capabilities in your organization?",
-      button: { label: "Talk to an AI Expert", href: "/#contact" },
+      button: { label: "Talk to an AI Expert", href: "/consultation?service=artificial-intelligence" },
     },
   },
 
@@ -684,7 +696,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Have an idea or challenge that needs a custom solution?",
-      button: { label: "Start a Conversation With Our Team", href: "/#contact" },
+      button: { label: "Start a Conversation With Our Team", href: "/consultation?service=development-customization" },
     },
   },
 
@@ -719,7 +731,7 @@ const en: Dictionary = {
       },
       {
         title: "Data Migration",
-        description: "Moving data between systems safely, without loss or disruption.",
+        description: "Moving data between systems safely, with care to limit the risk of loss or disruption.",
       },
       {
         title: "Business Intelligence",
@@ -741,7 +753,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Is your data ready to become a competitive advantage?",
-      button: { label: "Talk to a Data Expert", href: "/#contact" },
+      button: { label: "Talk to a Data Expert", href: "/consultation?service=data-business-intelligence" },
     },
   },
 
@@ -777,6 +789,7 @@ const en: Dictionary = {
     ],
     dashboardPreview: {
       heading: "Here's What Your Dashboard Could Look Like",
+      illustrativeLabel: "Illustrative data",
       kpis: [
         { label: "Revenue", value: "+32%" },
         { label: "Operational Efficiency", value: "94%" },
@@ -796,7 +809,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Let's design a dashboard built for your organization.",
-      button: { label: "Talk to an Analytics Expert", href: "/#contact" },
+      button: { label: "Talk to an Analytics Expert", href: "/consultation?service=data-business-intelligence" },
     },
   },
 
@@ -850,7 +863,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Need more clarity before your next technology decision?",
-      button: { label: "Book a Consulting Session", href: "/consultation" },
+      button: { label: "Book a Consulting Session", href: "/consultation?service=technology-consulting" },
     },
   },
 
@@ -877,7 +890,7 @@ const en: Dictionary = {
       {
         title: "Data & System Migration",
         description:
-          "Migrating data and systems safely, without business disruption.",
+          "Migrating data and systems safely, planned to limit business disruption.",
       },
       {
         title: "Setup & Configuration",
@@ -909,7 +922,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Ready to turn your plan into reality?",
-      button: { label: "Talk to Our Implementation Team", href: "/#contact" },
+      button: { label: "Talk to Our Implementation Team", href: "/consultation?service=implementation-integration" },
     },
   },
 
@@ -918,7 +931,7 @@ const en: Dictionary = {
       eyebrow: "Project Management",
       heading: "We lead technology projects from vision to results.",
       description:
-        "We provide clear governance, precise planning, and integrated delivery management that ensures projects are delivered efficiently and transparently.",
+        "We provide clear governance, precise planning, and integrated delivery management that supports efficient and transparent delivery.",
       image: "/images/project-management-hero.jpg",
     },
     capabilitiesHeading: "Our Project Management Services",
@@ -936,7 +949,7 @@ const en: Dictionary = {
       {
         title: "Planning & Schedule Management",
         description:
-          "Precise resource and schedule planning that ensures on-time delivery.",
+          "Precise resource and schedule planning that supports on-time delivery.",
       },
       {
         title: "Delivery Management",
@@ -968,7 +981,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Need stronger management for your next project?",
-      button: { label: "Talk to a Project Management Expert", href: "/#contact" },
+      button: { label: "Talk to a Project Management Expert", href: "/consultation?service=project-management-qa" },
     },
   },
 
@@ -1026,7 +1039,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Is your digital solution ready to launch with confidence?",
-      button: { label: "Talk to a Quality Assurance Expert", href: "/#contact" },
+      button: { label: "Talk to a Quality Assurance Expert", href: "/consultation?service=project-management-qa" },
     },
   },
 
@@ -1061,7 +1074,7 @@ const en: Dictionary = {
       },
       {
         title: "Data Centers",
-        description: "Designing and managing reliable, highly available data centers.",
+        description: "Consulting and solution design for reliable, highly available data center environments.",
       },
     ],
     process: {
@@ -1083,7 +1096,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Is your infrastructure ready for tomorrow's challenges?",
-      button: { label: "Talk to an Infrastructure Expert", href: "/#contact" },
+      button: { label: "Talk to an Infrastructure Expert", href: "/consultation?service=infrastructure-cloud" },
     },
   },
 
@@ -1103,8 +1116,8 @@ const en: Dictionary = {
           "A comprehensive assessment of vulnerabilities and security risks across your organization's systems.",
       },
       {
-        title: "Security Operations Center (SOC/SIEM)",
-        description: "Continuous threat monitoring and real-time detection.",
+        title: "SOC/SIEM Consulting & Integration",
+        description: "Security operations consulting, SIEM solution architecture, and technology integration.",
       },
       {
         title: "Identity & Access Management (IAM)",
@@ -1126,7 +1139,7 @@ const en: Dictionary = {
       stages: [
         { index: "01", title: "Assessment & Risk Discovery" },
         { index: "02", title: "Designing Controls & a Protection Roadmap" },
-        { index: "03", title: "Implementation & Continuous Monitoring" },
+        { index: "03", title: "Implementation & Monitoring Setup" },
         { index: "04", title: "Response & Improvement" },
       ],
     },
@@ -1140,7 +1153,7 @@ const en: Dictionary = {
     },
     cta: {
       heading: "Is your organization protected for what's next?",
-      button: { label: "Talk to a Cybersecurity Expert", href: "/#contact" },
+      button: { label: "Talk to a Cybersecurity Expert", href: "/consultation?service=cybersecurity" },
     },
   },
 };

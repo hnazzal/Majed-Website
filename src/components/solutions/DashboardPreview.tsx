@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/types";
 type DashboardPreviewContent = {
   dashboardPreview: {
     heading: string;
+    illustrativeLabel: string;
     kpis: { label: string; value: string }[];
     lineChartLabel: string;
     donutChartLabel: string;
@@ -26,6 +27,11 @@ export function DashboardPreview({
         <h2 className="text-center text-3xl font-bold leading-[1.25] tracking-tight text-navy sm:text-4xl">
           {dashboardPreview.heading}
         </h2>
+        <p className="mt-3 text-center">
+          <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-ink-muted">
+            {dashboardPreview.illustrativeLabel}
+          </span>
+        </p>
 
         <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card-hover)] lg:p-8">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

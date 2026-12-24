@@ -11,7 +11,11 @@ import {
   ClipboardList,
   CheckCircle,
   Server,
-  ShieldCheck,
+  Landmark,
+  Smartphone,
+  Workflow,
+  Lightbulb,
+  Compass,
   type LucideIcon,
 } from "lucide-react";
 import { getDictionary } from "@/i18n/dictionary";
@@ -28,7 +32,11 @@ const icons: LucideIcon[] = [
   ClipboardList,
   CheckCircle,
   Server,
-  ShieldCheck,
+  Landmark,
+  Smartphone,
+  Workflow,
+  Lightbulb,
+  Compass,
 ];
 
 export function SolutionsGrid({ locale }: { locale: Locale }) {

@@ -81,18 +81,12 @@ export type Strength = {
   description: string;
 };
 
-export type TrustStat = {
-  value: string;
-  label: string;
-};
-
 export type WhyUsContent = {
   // يُركَّب مع اسم الشركة: "{eyebrowPrefix} {companyName}" مثل "لماذا [اسم الشركة]" أو "Why [Company Name]".
   eyebrowPrefix: string;
   heading: string;
   description: string;
   strengths: Strength[];
-  trustStats: TrustStat[];
 };
 
 export type FinalCtaContent = {
@@ -132,11 +126,6 @@ export type ProcessStage = {
   title: string;
 };
 
-export type ServiceResult = {
-  value: string;
-  label: string;
-};
-
 export type ServicePageContent = {
   hero: {
     eyebrow: string;
@@ -160,12 +149,7 @@ export type ServicePageContent = {
   };
 };
 
-export type AiPageContent = Omit<ServicePageContent, "trust"> & {
-  results: {
-    heading: string;
-    items: ServiceResult[];
-  };
-};
+export type AiPageContent = Omit<ServicePageContent, "trust">;
 
 export type CustomizationPageContent = ServicePageContent;
 
@@ -185,6 +169,7 @@ export type DashboardKpi = {
 export type DashboardsPageContent = Omit<ServicePageContent, "process"> & {
   dashboardPreview: {
     heading: string;
+    illustrativeLabel: string;
     // بيانات توضيحية فقط لعرض شكل الواجهة — بدون أي وظائف أو بيانات حقيقية.
     kpis: DashboardKpi[];
     lineChartLabel: string;
@@ -214,7 +199,6 @@ export type FooterContent = {
   linkGroups: FooterLinkGroup[];
   contact: {
     city: string;
-    address: string;
   };
   legalLinks: FooterLink[];
   // النص الذي يلي اسم الشركة في سطر الحقوق، مثل "جميع الحقوق محفوظة." أو "All rights reserved."
@@ -243,16 +227,7 @@ export type Dictionary = {
     description: string;
     pillars: { title: string; subtitle: string }[];
     primaryCta: { label: string; href: string };
-    secondaryCta: { label: string; href: string };
-    // النصوص داخل الرسم التوضيحي لنموذج لوحة المعلومات في الـHero (DashboardMockup).
-    mockup: {
-      ariaLabel: string;
-      kpis: { label: string; value: string }[];
-      lineChartTitle: string;
-      barChartTitle: string;
-    };
   };
-  stats: { value: string; label: string }[];
   services: {
     eyebrow: string;
     title: string;
@@ -264,6 +239,7 @@ export type Dictionary = {
   industries: IndustriesContent;
   whyUs: WhyUsContent;
   finalCta: FinalCtaContent;
+  budgetNote: { heading: string; paragraphs: string[]; cta: { label: string; href: string } };
   footer: FooterContent;
   solutionsPage: SolutionsPageContent;
   aiPage: AiPageContent;
@@ -321,7 +297,7 @@ export type ConsultationRequestContent = {
     };
     stage: { label: string; options: Opt<ProjectStageId>[]; error: string };
     startTiming: { label: string; options: Opt<StartTimingId>[] };
-    budget: { label: string; options: Opt<BudgetId>[] };
+    budget: { label: string; hint: string; options: Opt<BudgetId>[] };
   };
   step3: {
     heading: string;

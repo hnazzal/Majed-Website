@@ -12,6 +12,9 @@ import {
   CodeXml,
   Compass,
   Ellipsis,
+  Lightbulb,
+  Route,
+  Settings2,
   Info,
   Landmark,
   ShieldCheck,
@@ -21,6 +24,7 @@ import {
 import type { ConsultationRequestContent, Locale } from "@/i18n/types";
 import {
   type ConsultationFormState,
+  SERVICE_IDS,
   type ServiceId,
 } from "@/lib/consultation/types";
 import {
@@ -29,6 +33,7 @@ import {
   submitConsultationRequest,
 } from "@/lib/consultation/submit";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { localizeHref } from "@/i18n/paths";
 
 const SERVICE_ICONS: Record<ServiceId, LucideIcon> = {
   "technology-consulting": Compass,
@@ -40,6 +45,9 @@ const SERVICE_ICONS: Record<ServiceId, LucideIcon> = {
   "implementation-integration": Workflow,
   "project-management-qa": ClipboardCheck,
   "banking-advisory": Landmark,
+  "business-process-automation": Settings2,
+  "startup-mvp": Lightbulb,
+  "digital-transformation": Route,
   other: Ellipsis,
 };
 
@@ -66,6 +74,10 @@ const INITIAL_STATE: ConsultationFormState = {
 
 type Errors = Partial<Record<string, string>>;
 type Step = 0 | 1 | 2;
+
+// مسودة في ذاكرة الصفحة فقط: تبقى عند تبديل اللغة (تنقل داخلي) وتزول مع التحديث
+// أو المغادرة. لا كوكي ولا localStorage ولا sessionStorage.
+let draft: { form: ConsultationFormState; step: Step } | null = null;
 
 function isValidPhone(value: string): boolean {
   const trimmed = value.trim();
@@ -229,13 +241,25 @@ export function ConsultationForm({
   content: ConsultationRequestContent;
   locale: Locale;
 }) {
-  const [step, setStep] = useState<Step>(0);
-  const [form, setForm] = useState<ConsultationFormState>(INITIAL_STATE);
+  const [step, setStep] = useState<Step>(() => draft?.step ?? 0);
+  const [form, setForm] = useState<ConsultationFormState>(() => draft?.form ?? INITIAL_STATE);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [honeypot, setHoneypot] = useState("");
   const sendingRef = useRef(false);
   const successRef = useRef<HTMLHeadingElement>(null);
+
+  // اختيار الخدمة مسبقاً من ‎?service=‎ (يجب أن يسبق حفظ المسودة).
+  useEffect(() => {
+    if (draft) return;
+    const requested = new URLSearchParams(window.location.search).get("service");
+    const id = SERVICE_IDS.find((item) => item === requested);
+    if (id) queueMicrotask(() => setForm((prev) => ({ ...prev, services: [id] })));
+  }, []);
+
+  useEffect(() => {
+    draft = status === "sent" ? null : { form, step };
+  }, [form, step, status]);
 
   useEffect(() => {
     if (status === "sent") successRef.current?.focus();
@@ -380,8 +404,7 @@ export function ConsultationForm({
           {c.feedback.successMessage}
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href="/" className="btn btn-primary btn-md">
+          <a href={localizeHref("/", locale)} className="btn btn-primary btn-md">
             {c.feedback.backHome}
           </a>
           <button type="button" onClick={reset} className="btn btn-secondary btn-md">
@@ -629,6 +652,7 @@ export function ConsultationForm({
               optionalLabel={c.optionalLabel}
             />
 
+            <p className="text-sm leading-6 text-ink-muted">{c.step2.budget.hint}</p>
             <ChoiceGroup
               name="budget"
               groupId="consultation-budget"
@@ -809,7 +833,7 @@ export function ConsultationForm({
               </label>
               {/* تبويب جديد كي لا تضيع بيانات النموذج */}
               <a
-                href="/privacy"
+                href={localizeHref("/privacy", locale)}
                 target="_blank"
                 rel="noopener"
                 className="ms-8 mt-1 inline-block text-sm font-medium text-royal underline underline-offset-4"
