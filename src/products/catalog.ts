@@ -5,7 +5,8 @@
 import { CONTENT } from "@/products/content";
 import type { Product } from "@/products/types";
 
-const draft = { published: false, readiness: null, scopeConfirmed: false };
+// early-access حالة مقترحة بانتظار اعتماد مالك العمل.
+const draft = { published: false, readiness: "early-access" as const, scopeConfirmed: false };
 
 export const PRODUCTS: Product[] = [
   {

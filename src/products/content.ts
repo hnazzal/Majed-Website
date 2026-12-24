@@ -6,7 +6,7 @@ import type { ProductContent, ProductId } from "@/products/types";
 export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
   projects: {
     en: {
-      seo: { title: "NUNCERA Projects | Project Portfolio Management Software", description: "Enterprise project portfolio management for PMOs: plan the portfolio, follow delivery, and keep risks and resources in view. Request a demo." },
+      seo: { title: "NUNCERA Projects | Project Portfolio Management Software", description: "Project portfolio management software designed to help PMOs plan, follow delivery and keep risks and resources in view. Request a demo." },
       tagline: "One clear view of every project you are accountable for.",
       summary: "NUNCERA Projects is designed to give PMOs and leadership a single place to plan the portfolio, follow delivery and decide what needs attention.",
       challenges: ["Project status is scattered across spreadsheets and emails.", "Leadership sees problems late, after the date has moved.", "The same people are committed to several projects at once.", "Preparing a steering committee report takes days."],
@@ -15,15 +15,15 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
         { title: "Planning and delivery", items: ["Timelines and milestones", "Task and deliverable follow-up", "Change request tracking"] },
         { title: "Resources and risk", items: ["Team capacity overview", "Risk and issue registers", "Budget follow-up"] },
       ],
-      differentiators: ["Built around PMO review routines, not only task lists", "Intended for bilingual Arabic and English teams", "Backed by NUNCERA project management and implementation services"],
+      differentiators: ["Designed around PMO review routines, not only task lists", "Intended for bilingual Arabic and English teams", "Backed by NUNCERA project management and implementation services"],
       outcomes: ["A shared picture of the portfolio", "Earlier attention to slipping projects", "Better informed priority decisions", "Less manual report preparation"],
       customers: ["PMOs and transformation offices", "Banks and financial institutions", "Government and public-sector entities", "Large and mid-sized enterprises"],
       useCases: ["Monthly steering committee review", "Prioritising the annual project plan", "Following a multi-project transformation program"],
       faq: [["Who is NUNCERA Projects for?", "PMOs, transformation offices and leadership teams that manage several projects at the same time."], ["How is it priced?", "Pricing is not published. It is discussed after we understand your needs."], ["Are the images actual screenshots?", "No. They are illustrative previews with demonstration data."], ["How can we see it?", "Send a demo request and we will arrange a session with you."]],
-      demoText: "Tell us how you track your portfolio today, and we will walk you through NUNCERA Projects against your case.",
+      demoText: "Tell us how you track your portfolio today, and we will discuss how NUNCERA Projects is designed to fit your case.",
     },
     ar: {
-      seo: { title: "NUNCERA Projects | نظام إدارة محافظ المشاريع", description: "منصة لإدارة محافظ المشاريع لمكاتب PMO: تخطيط المحفظة ومتابعة التنفيذ وإبقاء المخاطر والموارد تحت النظر. اطلب عرضاً توضيحياً." },
+      seo: { title: "NUNCERA Projects | نظام إدارة محافظ المشاريع", description: "منصة لإدارة محافظ المشاريع، صُمّمت لمساعدة مكاتب PMO على التخطيط ومتابعة التنفيذ والمخاطر والموارد. اطلب عرضاً توضيحياً." },
       tagline: "صورة واحدة واضحة لكل مشروع أنت مسؤول عنه.",
       summary: "صُمّمت NUNCERA Projects لتمنح مكاتب إدارة المشاريع والقيادة مكاناً واحداً لتخطيط المحفظة ومتابعة التنفيذ وتحديد ما يحتاج إلى تدخل.",
       challenges: ["حالة المشاريع موزعة بين جداول البيانات والبريد الإلكتروني.", "تظهر المشكلات للقيادة متأخرة، بعد أن يتغير الموعد.", "الأشخاص أنفسهم ملتزمون بعدة مشاريع في الوقت نفسه.", "تحضير تقرير اللجنة التوجيهية يستغرق أياماً."],
@@ -32,7 +32,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
         { title: "التخطيط والتنفيذ", items: ["الجداول الزمنية والمراحل", "متابعة المهام والمخرجات", "تتبع طلبات التغيير"] },
         { title: "الموارد والمخاطر", items: ["نظرة على طاقة الفرق", "سجلات المخاطر والمشكلات", "متابعة الميزانية"] },
       ],
-      differentiators: ["مبنية حول روتين مراجعات مكتب إدارة المشاريع، لا قوائم المهام فقط", "موجّهة لفرق تعمل بالعربية والإنجليزية", "مدعومة بخدمات NUNCERA في إدارة المشاريع والتنفيذ"],
+      differentiators: ["مصممة حول روتين مراجعات مكتب إدارة المشاريع، لا قوائم المهام فقط", "موجّهة لفرق تعمل بالعربية والإنجليزية", "مدعومة بخدمات NUNCERA في إدارة المشاريع والتنفيذ"],
       outcomes: ["صورة مشتركة للمحفظة", "انتباه أبكر للمشاريع المتعثرة", "قرارات أولويات مبنية على معلومات أوضح", "جهد يدوي أقل في إعداد التقارير"],
       customers: ["مكاتب إدارة المشاريع والتحول", "البنوك والمؤسسات المالية", "الجهات الحكومية والقطاع العام", "المؤسسات الكبيرة والمتوسطة"],
       useCases: ["مراجعة اللجنة التوجيهية الشهرية", "ترتيب أولويات خطة المشاريع السنوية", "متابعة برنامج تحول متعدد المشاريع"],
@@ -42,7 +42,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
   },
   support: {
     en: {
-      seo: { title: "NUNCERA Support | Help Desk and Service Management Software", description: "Customer support and service management: capture requests, assign owners, follow response targets and see recurring issues. Request a demo." },
+      seo: { title: "NUNCERA Support | Help Desk and Service Management Software", description: "Service management software designed to help teams capture requests, assign owners and follow them through to resolution. Request a demo." },
       tagline: "Every request has an owner, a status and a next step.",
       summary: "NUNCERA Support is designed to organise customer and internal service requests from first contact to resolution.",
       challenges: ["Requests arrive through many channels and some are lost.", "Customers ask for updates because nobody can see the status.", "Urgent cases wait behind routine ones.", "The same problems repeat without a record of the fix."],
@@ -51,7 +51,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
         { title: "Service levels", items: ["Priorities and response targets", "Work queues and boards", "Escalation follow-up"] },
         { title: "Insight and knowledge", items: ["Service dashboards", "Recurring issue reporting", "Knowledge articles for agents"] },
       ],
-      differentiators: ["One workspace for customer and internal service", "Intended for bilingual Arabic and English teams", "Implementation and process design support from NUNCERA"],
+      differentiators: ["Designed as one workspace for customer and internal service", "Intended for bilingual Arabic and English teams", "Implementation and process design support from NUNCERA"],
       outcomes: ["Clear ownership of each request", "Better follow-up on response targets", "More consistent customer communication", "Visibility into recurring problems"],
       customers: ["Software and technology providers", "Banks and financial institutions", "Government service centres", "Internal IT and shared service teams"],
       useCases: ["Customer help desk after a system go-live", "Internal IT service desk", "Follow-up of maintenance contracts"],
@@ -59,7 +59,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
       demoText: "Tell us how requests reach your team today, and we will show you NUNCERA Support around that flow.",
     },
     ar: {
-      seo: { title: "NUNCERA Support | نظام الدعم الفني وإدارة الخدمات", description: "منصة لدعم العملاء وإدارة الخدمات: تسجيل الطلبات وتحديد المسؤول ومتابعة أهداف الاستجابة ورصد المشكلات المتكررة. اطلب عرضاً توضيحياً." },
+      seo: { title: "NUNCERA Support | نظام الدعم الفني وإدارة الخدمات", description: "منصة لدعم العملاء وإدارة الخدمات، صُمّمت لتسجيل الطلبات وتحديد المسؤول ومتابعتها حتى الحل. اطلب عرضاً توضيحياً." },
       tagline: "لكل طلب مسؤول وحالة وخطوة تالية.",
       summary: "صُمّمت NUNCERA Support لتنظيم طلبات خدمة العملاء والطلبات الداخلية من أول تواصل حتى الحل.",
       challenges: ["تصل الطلبات من قنوات متعددة ويضيع بعضها.", "يسأل العملاء عن المستجدات لأن الحالة غير ظاهرة لأحد.", "تنتظر الحالات العاجلة خلف الحالات الروتينية.", "تتكرر المشكلات نفسها دون توثيق لحلها."],
@@ -68,7 +68,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
         { title: "مستويات الخدمة", items: ["الأولويات وأهداف الاستجابة", "قوائم ولوحات العمل", "متابعة التصعيد"] },
         { title: "التحليل والمعرفة", items: ["لوحات متابعة الخدمة", "تقارير المشكلات المتكررة", "مقالات معرفية لموظفي الدعم"] },
       ],
-      differentiators: ["مساحة عمل واحدة لخدمة العملاء والخدمة الداخلية", "موجّهة لفرق تعمل بالعربية والإنجليزية", "دعم من NUNCERA في التنفيذ وتصميم الإجراءات"],
+      differentiators: ["مصممة كمساحة عمل واحدة لخدمة العملاء والخدمة الداخلية", "موجّهة لفرق تعمل بالعربية والإنجليزية", "دعم من NUNCERA في التنفيذ وتصميم الإجراءات"],
       outcomes: ["مسؤولية واضحة عن كل طلب", "متابعة أفضل لأهداف الاستجابة", "تواصل أكثر اتساقاً مع العملاء", "رؤية للمشكلات المتكررة"],
       customers: ["مزوّدو البرمجيات والتقنية", "البنوك والمؤسسات المالية", "مراكز الخدمة الحكومية", "فرق تقنية المعلومات والخدمات المشتركة"],
       useCases: ["مكتب مساعدة العملاء بعد إطلاق نظام", "مكتب الخدمة التقنية الداخلي", "متابعة عقود الصيانة"],
@@ -78,7 +78,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
   },
   portfolio: {
     en: {
-      seo: { title: "NUNCERA Portfolio | Investment Portfolio Management Software", description: "Investment portfolio management software for institutions: holdings, valuation, allocation and performance in one view. Request a demo." },
+      seo: { title: "NUNCERA Portfolio | Investment Portfolio Management Software", description: "Investment portfolio software designed to bring holdings, valuation, allocation and performance into one view. Request a demo." },
       tagline: "Holdings, allocation and performance in one view.",
       summary: "NUNCERA Portfolio is designed to help investment teams follow holdings, valuation and performance across portfolios.",
       challenges: ["Positions are consolidated manually from several sources.", "Valuation and performance figures arrive late.", "Exposure across portfolios is hard to see.", "Client and management reports are rebuilt each period."],
@@ -95,7 +95,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
       demoText: "Tell us which portfolios and reports matter to you, and we will show NUNCERA Portfolio with that focus.",
     },
     ar: {
-      seo: { title: "NUNCERA Portfolio | نظام إدارة المحافظ الاستثمارية", description: "نظام لإدارة المحافظ الاستثمارية للمؤسسات: المقتنيات والتقييم والتوزيع والأداء في صورة واحدة. اطلب عرضاً توضيحياً." },
+      seo: { title: "NUNCERA Portfolio | نظام إدارة المحافظ الاستثمارية", description: "نظام لإدارة المحافظ الاستثمارية، صُمّم لجمع المقتنيات والتقييم والتوزيع والأداء في صورة واحدة. اطلب عرضاً توضيحياً." },
       tagline: "المقتنيات والتوزيع والأداء في صورة واحدة.",
       summary: "صُمّمت NUNCERA Portfolio لمساعدة فرق الاستثمار على متابعة المقتنيات والتقييم والأداء عبر المحافظ.",
       challenges: ["تُجمَّع المراكز يدوياً من عدة مصادر.", "تصل أرقام التقييم والأداء متأخرة.", "يصعب رؤية الانكشاف عبر المحافظ.", "يُعاد بناء تقارير العملاء والإدارة كل فترة."],
@@ -114,7 +114,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
   },
   oms: {
     en: {
-      seo: { title: "NUNCERA OMS | Order Management System for Brokerage", description: "Order management system for brokerage and investment teams: order capture, checks, approvals and execution follow-up. Request a demo." },
+      seo: { title: "NUNCERA OMS | Order Management System for Brokerage", description: "Order management system designed to help brokerage teams organise order capture, checks, approvals and follow-up. Request a demo." },
       tagline: "Follow every order from entry to execution.",
       summary: "NUNCERA OMS is designed to organise order capture, pre-trade checks and execution follow-up for brokerage and investment teams.",
       challenges: ["Orders are taken by phone or message and re-keyed.", "Limits and balances are checked manually.", "Order status is unclear to the desk and the client.", "Reconstructing who did what takes time."],
@@ -131,7 +131,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
       demoText: "Tell us how orders reach your desk, and we will show NUNCERA OMS around that flow.",
     },
     ar: {
-      seo: { title: "NUNCERA OMS | نظام إدارة أوامر التداول", description: "نظام إدارة أوامر لفرق الوساطة والاستثمار: إدخال الأوامر والفحوصات والموافقات ومتابعة التنفيذ. اطلب عرضاً توضيحياً." },
+      seo: { title: "NUNCERA OMS | نظام إدارة أوامر التداول", description: "نظام إدارة أوامر، صُمّم لمساعدة فرق الوساطة على تنظيم إدخال الأوامر والفحوصات والموافقات والمتابعة. اطلب عرضاً توضيحياً." },
       tagline: "تابع كل أمر من إدخاله حتى تنفيذه.",
       summary: "صُمّم NUNCERA OMS لتنظيم إدخال الأوامر وفحوصات ما قبل التنفيذ ومتابعة التنفيذ لفرق الوساطة والاستثمار.",
       challenges: ["تُستلم الأوامر بالهاتف أو الرسائل ثم يُعاد إدخالها.", "تُفحص الحدود والأرصدة يدوياً.", "حالة الأمر غير واضحة للمكتب والعميل.", "إعادة تتبع من فعل ماذا تستغرق وقتاً."],
@@ -150,7 +150,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
   },
   brokerage: {
     en: {
-      seo: { title: "NUNCERA Brokerage | Brokerage Back-Office Software", description: "Brokerage back-office software: client accounts, settlement follow-up, commissions, statements and reconciliation. Request a demo." },
+      seo: { title: "NUNCERA Brokerage | Brokerage Back-Office Software", description: "Brokerage back-office software designed to support accounts, settlement follow-up, commissions and statements. Request a demo." },
       tagline: "An organised back office behind every trade.",
       summary: "NUNCERA Brokerage is designed to support the back-office work of brokerage firms: accounts, settlement, fees and statements.",
       challenges: ["End-of-day processing depends on manual files.", "Commissions and fees are calculated outside the system.", "Differences are found late during reconciliation.", "Client statements take effort to prepare."],
@@ -167,7 +167,7 @@ export const CONTENT: Record<ProductId, Record<Locale, ProductContent>> = {
       demoText: "Tell us how your back office runs today, and we will show NUNCERA Brokerage against it.",
     },
     ar: {
-      seo: { title: "NUNCERA Brokerage | نظام العمليات الخلفية لشركات الوساطة", description: "نظام للعمليات الخلفية في شركات الوساطة: حسابات العملاء ومتابعة التسوية والعمولات والكشوفات والمطابقة. اطلب عرضاً توضيحياً." },
+      seo: { title: "NUNCERA Brokerage | نظام العمليات الخلفية لشركات الوساطة", description: "نظام للعمليات الخلفية، صُمّم لدعم حسابات العملاء ومتابعة التسوية والعمولات والكشوفات في شركات الوساطة. اطلب عرضاً توضيحياً." },
       tagline: "عمليات خلفية منظمة خلف كل صفقة.",
       summary: "صُمّمت NUNCERA Brokerage لدعم العمليات الخلفية في شركات الوساطة: الحسابات والتسوية والرسوم والكشوفات.",
       challenges: ["تعتمد معالجة نهاية اليوم على ملفات يدوية.", "تُحسب العمولات والرسوم خارج النظام.", "تُكتشف الفروقات متأخرة أثناء المطابقة.", "يحتاج إعداد كشوفات العملاء إلى جهد."],

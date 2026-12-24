@@ -47,6 +47,7 @@ export default async function ConsultationPage() {
           <div className="container-page relative py-16 lg:py-24">
             <ModeSwitch
               demoAvailable={products.length > 0}
+              demoTitle={`${demo.heading} | NUNCERA`}
               consultation={
                 <>
                   <Intro {...content.intro} />

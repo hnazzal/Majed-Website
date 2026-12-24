@@ -1,16 +1,18 @@
 "use client";
 
 // يختار بين الاستشارة وطلب العرض حسب ‎?intent=demo‎ (الصفحة ثابتة، فالقراءة في المتصفح).
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 
 const subscribe = () => () => {};
 
 export function ModeSwitch({
   demoAvailable,
+  demoTitle,
   consultation,
   demo,
 }: {
   demoAvailable: boolean;
+  demoTitle: string;
   consultation: ReactNode;
   demo: ReactNode;
 }) {
@@ -19,5 +21,18 @@ export function ModeSwitch({
     () => new URLSearchParams(window.location.search).get("intent") === "demo",
     () => false,
   );
-  return demoAvailable && isDemo ? demo : consultation;
+  const showDemo = demoAvailable && isDemo;
+  // البيانات الوصفية ثابتة للاستشارة، فنضبط عنوان التبويب في وضع العرض.
+  useEffect(() => {
+    if (!showDemo) return;
+    // قد يعيد Next كتابة العنوان بعد التحميل، فنراقب الترويسة.
+    const apply = () => {
+      if (document.title !== demoTitle) document.title = demoTitle;
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => observer.disconnect();
+  }, [showDemo, demoTitle]);
+  return showDemo ? demo : consultation;
 }
