@@ -10,15 +10,16 @@ import "../globals.css";
 
 const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-ibm-plex-arabic",
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
+  // بدون preload: الملفات تُطلب من CSS للأوزان المستخدمة فقط، ولا تُحمَّل على الصفحات الإنجليزية.
+  preload: false,
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   // بدون خط بديل مولَّد: وإلا يلتقط الحروف العربية قبل IBM Plex Sans Arabic.
   adjustFontFallback: false,
