@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { getDictionary } from "@/i18n/dictionary";
+import { localizeHref } from "@/i18n/paths";
 import type { Locale } from "@/i18n/types";
 
 // overlay: يُستخدم فوق الهيرو السينمائي في الصفحة الرئيسية — شفاف في الأعلى ثم يصبح
@@ -50,8 +51,7 @@ export function Header({
       <div
         className={`container-page flex items-center justify-between ${dark ? "h-20 lg:h-24" : "h-20"}`}
       >
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/#home" className="shrink-0">
+        <a href={localizeHref("/#home", locale)} className="shrink-0">
           <Logo
             locale={locale}
             tone={dark ? "light" : "default"}
@@ -78,7 +78,7 @@ export function Header({
           </a>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1.5 lg:hidden">
           <LanguageSwitcher locale={locale} tone={dark ? "light" : "default"} />
           <button
             type="button"

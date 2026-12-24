@@ -16,7 +16,14 @@ export function Logo({
 
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={t.companyName} className={className} />;
+    return <img
+        src={src}
+        alt={t.companyName}
+        width={640}
+        height={145}
+        loading={tone === "light" ? "lazy" : "eager"}
+        className={className}
+      />;
   }
 
   return (

@@ -57,7 +57,6 @@ export function Footer({ locale }: { locale: Locale }) {
                   <MapPin size={16} className="mt-1 shrink-0 text-royal" />
                   <span className="flex flex-col gap-0.5 leading-6">
                     <span className="font-medium text-navy">{footer.contact.city}</span>
-                    <span>{footer.contact.address}</span>
                   </span>
                 </li>
               </ul>

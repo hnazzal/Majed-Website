@@ -16,7 +16,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
   {
     metaTitle: "سياسة الخصوصية",
     heading: "سياسة الخصوصية",
-    updated: "آخر تحديث: 23 كانون الأول 2026",
+    updated: "آخر تحديث: 24 كانون الأول 2026",
     intro: "توضّح هذه السياسة كيف تتعامل Nuncera.tech (عمّان، الأردن) مع البيانات التي ترسلها لنا عبر هذا الموقع.",
     contactLabel: "للاستفسارات وطلبات الخصوصية:",
     sections: [
@@ -50,7 +50,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
       {
         title: "ملفات تعريف الارتباط",
         paragraphs: [
-          "نستخدم ملف ارتباط واحداً (NEXT_LOCALE) لتذكّر اللغة المختارة لمدة سنة. لا نستخدم ملفات تتبّع أو إعلانات.",
+          "لغة الموقع تتحدد من عنوان الصفحة، ولا نستخدم ملفات ارتباط لتذكّرها. لا نستخدم ملفات تتبّع أو إعلانات.",
         ],
       },
       {
@@ -65,14 +65,14 @@ export const privacy: Record<Locale, PrivacyContent> = {
   {
     metaTitle: "Privacy Policy",
     heading: "Privacy Policy",
-    updated: "Last updated: 23 December 2026",
+    updated: "Last updated: 24 December 2026",
     intro: "This policy explains how Nuncera.tech (Amman, Jordan) handles the information you send us through this website.",
     contactLabel: "For questions and privacy requests:",
     sections: [
       {
         title: "Information we collect",
         paragraphs: [
-          "When you request a consultation: your name and email address and, if you add them, your organisation, phone number and preferred contact method.",
+          "When you request a consultation: your name and email address and, if you add them, your organization, phone number and preferred contact method.",
           "The project details you write: services, description, stage, start timing, estimated budget and notes. We also record the form language, submission time and your consent.",
         ],
       },
@@ -99,7 +99,7 @@ export const privacy: Record<Locale, PrivacyContent> = {
       {
         title: "Cookies",
         paragraphs: [
-          "We use one cookie (NEXT_LOCALE) to remember your chosen language for one year. We do not use tracking or advertising cookies.",
+          "The language is set by the page address, and we do not use a cookie to remember it. We do not use tracking or advertising cookies.",
         ],
       },
       {

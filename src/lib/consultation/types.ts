@@ -13,6 +13,9 @@ export const SERVICE_IDS = [
   "implementation-integration",
   "project-management-qa",
   "banking-advisory",
+  "business-process-automation",
+  "startup-mvp",
+  "digital-transformation",
   "other",
 ] as const;
 export type ServiceId = (typeof SERVICE_IDS)[number];

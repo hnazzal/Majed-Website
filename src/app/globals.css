@@ -300,6 +300,16 @@ html[dir="rtl"] body {
   }
 }
 
+/* قصاصة الموبايل: من البكسل 710 بعرض 816 من أصل 1774. */
+@media (max-width: 480px) and (min-height: 600px) {
+  .nh-img {
+    left: 40.02%;
+    right: auto; /* وإلا يُتجاهل left في RTL */
+    width: 45.998%;
+    max-width: none;
+  }
+}
+
 /* في العربية نعكس المشهد ليبقى القوس في الجهة المقابلة للنص. */
 [dir="rtl"] .nh-stage {
   transform: scaleX(-1);
